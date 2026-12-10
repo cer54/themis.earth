@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Commitments · Themis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Every member commits to the same composite carbon price: a price rather than a cap, part kept at home and part transferred.">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAFW0lEQVRYhbWXbWyTVRTHf/dpR9u129rBYHPVrSMwUOKGkzeJEYhEXeMHZyT7gAQhGMMiJBiC4QMGNEaMEiARJJpgDApiMkgYLCIKUWCiDFYUBuvYcGzsDbZ1bWnXtb1+6Fq6jsIzkP+n55x7Xu9zzj33ClRizx/O9IDQ2Qsz0xYISVG2RZ8PmPO9ToC+sLPuGsg6LtX9qvGnHBbrPnWrsau9n0BFZf1kkOsCyphykKkCQIwQywKZBcxAiBUhQ/B2cGXp3mBI2azfVeV8oADmbDltMGjFhyBXqwk0AakSlms04SU9c6dtdaV4NthOXPOrDqBg1aFJBi2VIKfF87va2rhQfYjas7X09dyio6MTQRjr+LHkGLXMn5aH3RxiUmZqVCVFwFrLoOn5s+Pyyp69+W97oq8Rm5m35sh0RcqfbDZLFsBUq5mbLVdxVv9Aw98XVKU/M9fMpoIxzBo7Bo+jBYDGq65WJSztJV2tw4wMC0D3+u5Jjz0x/hSQZbNZkOEQ/TUHuXLyGEipynm84eU2E+vpJyUSAEBrs9s/Y5G3uyMqp8Q0lu7WK+HQj0AWQNDv5cq+bVz5/edROweQwNfNHha3C1zhGNs6qKVqv9VqGBGAri/8kYQiAClDNFbuor+lYdSOE3HaL1jWqTB4h1US8ATeHxaArqhishBydZTpPVelyrm7zYG7zXFfuT/9sFPEChMh5ZqVGLNhqAuEwrro92BPK77GMzEHanA/ubTcIg4KHS/JgWjRmcJoNgArFWa9m46kPCrsdVQT+YP/LyTwVdwuSOSSZYxL0xoCIbsksiJ8PQx2NQ2LPJpdWm7RCKOjXasVWjoVLRPCQQBjCv5SRUqxICogepsfIkd1cGh0cZRYoDBU+QDC1fLIA6jX6OPJpxXAFiMDqgbYQ+GWUOLJAgVIj5GD3kceQJ+iiSczEoZRpEnar5zGZDIOW4kWVb/bQ+6UuXc1rkZPJHSYAvTHqJRIm5w4eSZpBsdOnE66pkbPHA7Hs10KcKf0dZG/seHjbfS5+klET28f6zd+ltSJGr1MGYpfalJA1EUpmW4FwHn1GnNefIMDVUdxu7243V4qDx3luYWLaGvvTBqAGr2poYGYvASHMEyvKJeSvdimI/x9aBzfJnWQiHsdRMmwydfNhHCQ31x+JHKR4gvIKsALIPVmxoyfqNrYaFEig9FTEMCrxVCtcHGHByn3RbnG6XYQI2+dDwsBrJC341nf76DbowWQQrtZwBIgRWvOwTBxNr7GmhFGkk29RP7dfslr0k8hISJDXgQUlE9g6D4wULfdKZFbo8LGZ+yk5xWOIr97Y6Ye3pG+GC2RW3biaoL4O+HS3Xq9K3Q8Jz9nNsATOTqclV8+9K1orl6ya4Kku9kFQIPPX2NxZcwvpXEA4u+E37zlV0SoDGgF0OhTKSxfzZQXXn6gmlCE4O0CE3uyJRl3vFxPCVIWdQ4w7GAerK/yWGa9+QtCvmqxGNKFUCieM5v84llofX1037ihyvm8/Ex2F6exOM9IsDOSeU/vwHUhpX1hb0dTvOxdU8tfezh74uOZByRy9lSrGYASq5Hu9ht0XDjPub9q6bnVTUdnF8rQwyTXpGXeU3nYzUEmWlKRly8D4HG0IKCmocFTNrP7Wkeir6R7+8r2Izo/5vVP5prfQ2AssUaGzBRL5LjONkfm+tDjlLDzfESxPtIR8vJlEAS8dS2fZ6T7N4rqO9sej6RvvupVpQPAB1P3X9wpNGIDkTY1JpNPgFcI+V0wrGw2n/qn6V6Cqqvri4tdJoPXb5+SaZqPpDjbbLAx7Hl+vhnkeS45jmu0A0dExQ6PGrv/ASBINlBZ86s/AAAAAElFTkSuQmCC">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIj48Y2xpcFBhdGggaWQ9ImxvZ28tcmltIj48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNiIvPjwvY2xpcFBhdGg+PGcgY2xpcC1wYXRoPSJ1cmwoI2xvZ28tcmltKSI+PHJlY3QgeD0iMCIgd2lkdGg9IjIiIGhlaWdodD0iMzIiIGZpbGw9IiMwODMwNmIiLz48cmVjdCB4PSIyIiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iIzA4NTE5YyIvPjxyZWN0IHg9IjQiIHdpZHRoPSIyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjMjE3MWI1Ii8+PHJlY3QgeD0iNiIgd2lkdGg9IjIiIGhlaWdodD0iMzIiIGZpbGw9IiM0MjkyYzYiLz48cmVjdCB4PSI4IiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iIzZiYWVkNiIvPjxyZWN0IHg9IjEwIiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iIzllY2FlMSIvPjxyZWN0IHg9IjEyIiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iI2M2ZGJlZiIvPjxyZWN0IHg9IjE0IiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iI2RlZWJmNyIvPjxyZWN0IHg9IjE2IiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iI2ZlZTBkMiIvPjxyZWN0IHg9IjE4IiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iI2ZjYmJhMSIvPjxyZWN0IHg9IjIwIiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iI2ZjOTI3MiIvPjxyZWN0IHg9IjIyIiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iI2ZiNmE0YSIvPjxyZWN0IHg9IjI0IiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iI2VmM2IyYyIvPjxyZWN0IHg9IjI2IiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iI2NiMTgxZCIvPjxyZWN0IHg9IjI4IiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iI2E1MGYxNSIvPjxyZWN0IHg9IjMwIiB3aWR0aD0iMiIgaGVpZ2h0PSIzMiIgZmlsbD0iIzY3MDAwZCIvPjwvZz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxMyIgZmlsbD0iIzBjMWEyZSIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNSA4aDJ2MTVoLTJ6TTcgOWgxOHYySDd6TTExIDIzaDEwdjJIMTF6TTggMTFoMnY1SDh6TTIyIDExaDJ2NWgtMnpNNSAxNmg4YTQgNCAwIDAgMS04IDB6TTE5IDE2aDhhNCA0IDAgMCAxLTggMHoiLz48L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<style>
+/* Hallmark · component: nav dropdown · genre: editorial · theme: Stripes (project tokens, brain/28_website_design.md) · states: 8 · contrast: pass · v2.0.0 */
+/* critique: the group label looks and sits exactly like the old links; the dropdown is a plain white panel with one defined edge under the stripe rule. */
+/* waive 67: .logo b is the THEMIS wordmark, the one all-caps text the design system allows (28 § 5), not a label. waive 7b: --paper is white by design (28 § 7). */
+/* answered: disabled, loading, error and success do not apply to navigation links. */
+/* Design system "Stripes". Layout: a reading page. The warming stripes open it; a stripe rule marks the brand (header,
+   page heads, footer). Sections alternate white and a pale stripe-blue, each with a numbered rail on the left.
+   Colour carries meaning: blue = below the world average per person (receives), red = above (pays); teal, ochre and plum
+   are the three rules (price at home, transfers, border). Newsreader for reading type, Plex Sans for text, Plex Mono for data. */
+:root{color-scheme:light;
+  --paper:#FFFFFF; --paper-2:#F1F5FA; --ink:#0C1A2E; --ink2:#2E3D52; --muted:#5B6878; --rule:#D5DDE7; --hair:#E7ECF2;
+  --fill:#EEF2F7; --fill2:#DCE3EC; --accent:#08519C; --accent-dk:#08306B; --accent-t:#DEEBF7;
+  --on-ink:#FFFFFF; --on-ink-muted:#A9B7C8;
+  --below:#2171B5; --below-t:#DEEBF7; --above:#CB181D; --above-t:#FEE0D2;
+  /* the three rules: price at home = slate (stays at home, neutral), transfers = red in / blue out, border = darkest red */
+  --r-price:#5B6878; --r-transfer:#08519C; --r-border:#67000D; --r-price-t:#EEF2F7; --r-price-2:#A9B7C8; --r-price-3:#5B6878;
+  --green:#2171B5; --clay:#CB181D; --blue:#08519C; --purple:#67000D; --grey:#8592A3;
+  --green-t:#DEEBF7; --clay-t:#FEE0D2; --purple-t:#FEE0D2; --blue-t:#DEEBF7;
+  --ph-line:#6BAED6; --ph-bg:#F1F5FA; --ph-ink:#08306B;
+  --stripe:linear-gradient(90deg,#08306b 0.00% 6.25%,#08519c 6.25% 12.50%,#2171b5 12.50% 18.75%,#4292c6 18.75% 25.00%,#6baed6 25.00% 31.25%,#9ecae1 31.25% 37.50%,#c6dbef 37.50% 43.75%,#deebf7 43.75% 50.00%,#fee0d2 50.00% 56.25%,#fcbba1 56.25% 62.50%,#fc9272 62.50% 68.75%,#fb6a4a 68.75% 75.00%,#ef3b2c 75.00% 81.25%,#cb181d 81.25% 87.50%,#a50f15 87.50% 93.75%,#67000d 93.75% 100.00%);
+  --serif:'Newsreader','Iowan Old Style',Georgia,serif;
+  --sans:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  /* type scale: the only sizes on the site (see brain/28_website_design.md) */
+  --fs-xs:12px; --fs-s:14px; --fs-m:16px; --fs-l:clamp(19px,1.7vw,21px); --fs-xl:24px; --fs-h2:30px;
+  --fs-h1:clamp(40px,5.6vw,68px); --fs-display:clamp(48px,7.4vw,104px);
+  --maxw:1240px; --rail:170px; --gap:clamp(24px,4vw,64px); --head:64px;
+  /* vertical space above and below every section, the one spacing value for sections on all pages */
+  --sec-pad:clamp(40px,4.5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{background:var(--paper);color:var(--ink);font:400 var(--fs-m)/1.62 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body>main{flex:1 0 auto;width:100%;min-width:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--accent-dk)}
+main a:not([href]){cursor:pointer}
+.more a:not([href]){text-decoration:underline}
+b,strong{font-weight:500}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.container{max-width:var(--maxw);margin:0 auto;padding-left:max(clamp(16px,4vw,44px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,44px),env(safe-area-inset-right,0px))}
+.container.wide{max-width:1720px}
+.skip{position:absolute;left:-9999px;top:0;z-index:40;background:var(--ink);color:var(--on-ink);padding:10px 14px}
+.skip:focus{left:16px;top:16px}
+.sym{font-family:var(--serif);font-style:italic;font-weight:500;white-space:nowrap;font-size:1.06em}
+.num{font-variant-numeric:tabular-nums}
+.ref{font-size:.72em;text-decoration:none;font-variant-numeric:tabular-nums;margin-left:2px;vertical-align:.32em;line-height:0;font-family:var(--sans)}
+.stripe-rule{height:5px;background:var(--stripe)}
+
+/* placeholders for running text still to be written: dashed, labelled, never mistaken for final copy */
+.ph{border:1.5px dashed var(--ph-line);background:var(--ph-bg);border-radius:2px;padding:12px 16px 14px;margin-top:18px;max-width:72ch}
+.ph-label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:var(--fs-xs);font-weight:400;color:var(--ph-ink)}
+.ph-label i{width:8px;height:8px;border-radius:50%;background:var(--ph-line);flex:none}
+.ph ul{margin-top:8px;padding-left:18px;display:grid;gap:4px}
+.ph li{font-size:var(--fs-s);line-height:1.5;color:var(--ink2)}
+.ph li::marker{color:var(--ph-line)}
+
+/* header: white, with the stripe rule as the brand line */
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper)}
+.site-head .container{display:flex;align-items:center;gap:10px 32px;min-height:var(--head)}
+.site-head::after{content:"";display:block;height:4px;background:var(--stripe)}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
+.logo svg{display:block}
+.logo b{display:block;font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);line-height:1;letter-spacing:.2em;text-transform:uppercase}
+.logo small{display:block;font-family:var(--serif);font-style:italic;font-size:var(--fs-s);line-height:1;color:var(--muted);margin-top:4px}
+.site-nav{display:flex;gap:28px;margin-left:auto;align-self:stretch;min-width:0}
+.site-nav a{display:flex;align-items:center;font-size:var(--fs-s);font-weight:500;color:var(--ink2);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.site-nav a:hover{color:var(--ink)}
+.site-nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.nav-group{position:relative;display:flex;align-self:stretch}
+.nav-btn{display:flex;align-items:center;gap:8px;font:500 var(--fs-s)/1 var(--sans);color:var(--ink2);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;list-style:none;user-select:none}
+.nav-btn::-webkit-details-marker{display:none}
+.nav-btn:hover,.nav-btn:active,.nav-group[open] .nav-btn{color:var(--ink)}
+.nav-group.on .nav-btn{color:var(--ink);border-bottom-color:var(--ink)}
+.chev{flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.nav-group[open] .chev{transform:rotate(180deg)}
+/* the panel floats 8 px below the stripe rule: square corners like every box on the site, lifted by a hairline ring and a
+   soft shadow (the same shadow as the phone menu); items are inset blocks: icon tile, title, a check on
+   the current page. The icon tile's left edge sits on the label's left edge. */
+.nav-drop{list-style:none;position:absolute;top:calc(100% + 12px);left:-16px;z-index:21;width:max-content;min-width:240px;padding:8px;background:var(--paper);
+  box-shadow:0 0 0 1px var(--rule),0 2px 6px color-mix(in srgb,var(--ink) 6%,transparent),0 12px 32px color-mix(in srgb,var(--ink) 10%,transparent)}
+.nav-group:last-of-type .nav-drop{left:auto;right:-16px}
+.site-nav .nav-drop a.ni{display:grid;grid-template-columns:32px minmax(0,1fr) 16px;align-items:center;gap:12px;padding:8px;border:0;color:var(--ink2);white-space:normal}
+.ni-ic{display:grid;place-items:center;width:32px;height:32px;background:var(--paper-2);color:var(--ink2)}
+.ni-ic svg,.ni-ck{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ni-t{font:500 var(--fs-s)/1.3 var(--sans);color:var(--ink)}
+.ni-ck{color:var(--ink)}
+.site-nav .nav-drop a.ni:hover,.site-nav .nav-drop a.ni.on{background:var(--paper-2)}
+.site-nav .nav-drop a.ni:hover .ni-ic,.site-nav .nav-drop a.ni.on .ni-ic{background:var(--paper);color:var(--ink)}
+.site-nav .nav-drop a.ni:active{background:var(--fill)}
+.site-nav .nav-drop a.ni:focus-visible{outline-offset:-2px}
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:0;padding:0;color:var(--ink);cursor:pointer}
+.menu-btn path{stroke:currentColor;stroke-width:1.75;stroke-linecap:round;transform-origin:12px 12px;transition:transform .2s,opacity .2s}
+.menu-btn[aria-expanded="true"] .l1{transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .l2{opacity:0}
+.menu-btn[aria-expanded="true"] .l3{transform:translateY(-5px) rotate(-45deg)}
+
+/* below 1080 px the menu no longer fits next to the logo: the menu folds into a burger;
+   without script the links stay listed below the logo */
+@media (max-width:1080px){
+  .site-nav{flex:1 0 100%;flex-direction:column;gap:0;margin:0 0 8px}
+  .site-nav a{min-height:48px;border-bottom:1px solid var(--hair);font-size:var(--fs-m)}
+  .site-nav a.on{border-bottom-color:var(--hair);box-shadow:inset 3px 0 0 var(--ink);padding-left:12px}
+  .nav-group{display:block}
+  .nav-btn{font-family:var(--mono);font-size:var(--fs-xs);font-weight:400;color:var(--muted);border:0;padding:16px 0 2px}
+  .site-nav .nav-group .nav-btn,.site-nav .nav-group[open] .nav-btn{color:var(--muted)}
+  .site-nav.js-nav .nav-btn{pointer-events:none}
+  .site-nav.js-nav .chev{display:none}
+  .nav-drop{position:static;width:auto;padding:0;box-shadow:none}
+  .site-nav .nav-drop a.ni{display:flex;align-items:center;min-height:48px;padding:0;border-bottom:1px solid var(--hair)}
+  .ni-ic,.ni-ck{display:none}
+  .ni-t{font-size:var(--fs-m)}
+  .site-nav .nav-drop a.ni:hover,.site-nav .nav-drop a.ni.on{background:none}
+  .site-nav .nav-drop a.ni.on{padding-left:12px;box-shadow:inset 3px 0 0 var(--ink)}
+  .site-head .container{flex-wrap:wrap}
+  .site-head.js-menu .menu-btn{display:flex}
+  .site-head.js-menu .site-nav{display:none}
+  .site-head.js-menu.open .site-nav{display:flex}
+  /* with script the open menu lies over the page, in the container's measure, instead of pushing the page down */
+  .site-head.js-menu{position:sticky}
+  .site-head.js-menu .site-nav{position:absolute;left:0;right:0;top:100%;margin:0;background:var(--paper);padding:4px max(clamp(16px,4vw,44px),env(safe-area-inset-right,0px)) 16px max(clamp(16px,4vw,44px),env(safe-area-inset-left,0px));box-shadow:0 1px 0 var(--rule),0 12px 24px color-mix(in srgb,var(--ink) 8%,transparent)}
+}
+@media (max-width:1080px) and (prefers-reduced-motion:reduce){.menu-btn path{transition:none}}
+
+/* buttons: two kinds only. primary = the main action of a block (solid ink); secondary = everything else (outlined) */
+.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 16px;font:500 var(--fs-s)/1.2 var(--sans);border-radius:0;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.button.primary{background:var(--ink);color:var(--on-ink)}
+.button.primary:hover{background:var(--accent-dk);border-color:var(--accent-dk);color:var(--on-ink)}
+.button.secondary{background:var(--paper);color:var(--ink)}
+.button.secondary:hover{background:var(--ink);color:var(--on-ink)}
+.button:disabled{background:var(--paper);color:var(--muted);border-color:var(--rule);cursor:default}
+.button .arr{flex:none}
+.contact{font-size:var(--fs-s);color:var(--muted);margin-top:12px;line-height:1.5}
+.addr{font-family:var(--sans);font-size:var(--fs-s);color:var(--ink);user-select:all;-webkit-user-select:all;white-space:nowrap}
+.copy{appearance:none;border:1px solid var(--rule);background:var(--paper);border-radius:0;font:500 var(--fs-xs) var(--sans);color:var(--ink2);padding:3px 9px;margin-left:6px;cursor:pointer;vertical-align:1px}
+.copy:hover{border-color:var(--grey)}
+
+/* type */
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);text-wrap:balance}
+h2{font-size:var(--fs-h2);line-height:1.15;letter-spacing:-.012em;max-width:24ch}
+h3{font-size:var(--fs-xl);line-height:1.25;font-weight:500}
+.h-small{font-size:var(--fs-h2)}
+.eyebrow,.sec-label,.type,.label{font-family:var(--mono);font-weight:400;font-size:var(--fs-xs);letter-spacing:0;text-transform:none}
+.prose p,.prose li{font-size:var(--fs-m);line-height:1.65;color:var(--ink2);max-width:66ch;text-wrap:pretty}
+.prose p+p{margin-top:14px}
+.intro{font-family:var(--serif);font-size:var(--fs-l)!important;line-height:1.55!important;color:var(--ink2);margin-top:16px;max-width:60ch}
+.src{font-size:var(--fs-s);line-height:1.55;color:var(--muted);margin-top:14px;max-width:120ch;text-wrap:pretty}
+
+/* sections: numbered rail + main column; every other section on the pale stripe-blue */
+.section{padding-block:var(--sec-pad)}
+main>.section:nth-of-type(odd){background:var(--paper-2)}
+main>.section.hero{background:var(--paper)}
+/* a page that opens with a hero section (the main page): count from the section after it, so the first section is pale too */
+main>.section.hero~.section:nth-of-type(odd){background:var(--paper)}
+main>.section.hero~.section:nth-of-type(even){background:var(--paper-2)}
+.section>.container{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:20px var(--gap)}
+.rail{padding-top:4px}
+.sec-label{color:var(--muted);display:grid;gap:4px;position:sticky;top:calc(var(--head) + 28px + env(safe-area-inset-top,0px))}
+.sec-label i{font-family:var(--serif);font-style:normal;font-weight:400;font-size:var(--fs-h2);line-height:.9;letter-spacing:0;color:var(--n,var(--accent));text-transform:none}
+.main-col{min-width:0}
+.full{grid-column:1/-1;min-width:0}
+@media (max-width:900px){.section>.container{grid-template-columns:minmax(0,1fr)} .rail{padding-top:0} .sec-label{position:static;display:flex;align-items:baseline;gap:12px} .sec-label i{font-size:var(--fs-h2)}}
+@media (max-width:700px){:root{--sec-pad:36px}}
+
+/* figures */
+.figure{margin-top:36px}
+.fig-cap{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 24px;flex-wrap:wrap;margin-bottom:14px}
+.fig-cap .ft{font-family:var(--serif);font-size:var(--fs-l);font-weight:500;color:var(--ink);line-height:1.25}
+.fig-cap .fs{font-size:var(--fs-s);color:var(--muted);margin-top:3px;max-width:80ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--fs-s);color:var(--ink2)}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{width:13px;height:13px;flex:none}
+
+/* further reading: a plain list */
+.more{margin-top:32px;padding-top:14px;border-top:1px solid var(--rule);max-width:84ch}
+.more-h{font-family:var(--mono);font-weight:400;font-size:var(--fs-xs);color:var(--muted)}
+.more ul{list-style:none;display:grid;gap:6px;margin-top:8px}
+.more li{font-size:var(--fs-m);line-height:1.5;color:var(--ink2);padding-left:18px;position:relative}
+.more li::before{content:"→";position:absolute;left:0;color:var(--accent)}
+.more li a{font-weight:500}
+.more .d{color:var(--muted);font-size:var(--fs-s)}
+
+/* page head (detail pages) */
+.page-head{background:var(--paper);padding-block:clamp(36px,5vw,64px) clamp(32px,4vw,52px)}
+.page-head h1{font-size:var(--fs-h1);line-height:1.02;letter-spacing:-.015em;margin-top:16px;max-width:20ch}
+.page-head .lede{font-family:var(--serif);font-size:var(--fs-l);line-height:1.55;color:var(--ink2);margin-top:18px;max-width:64ch}
+.page-head .ph{margin-top:20px}
+.draft-note{display:inline-flex;gap:10px;align-items:baseline;margin-top:22px;font-size:var(--fs-s);line-height:1.5;color:var(--ink2);background:var(--paper);border-left:3px solid var(--accent);padding:9px 14px;max-width:80ch}
+.draft-note b{color:var(--accent);font-family:var(--mono);font-weight:400;font-size:var(--fs-xs);flex:none}
+
+/* tables */
+.table-scroll{overflow-x:auto;margin-top:26px}
+table.data{width:100%;border-collapse:collapse;font-size:var(--fs-s);line-height:1.45;background:transparent}
+table.data th{font-size:var(--fs-s);font-weight:500;color:var(--ink2);text-align:left;padding:0 16px 10px 0;border-bottom:2px solid var(--ink);vertical-align:bottom}
+table.data td{padding:11px 16px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink2)}
+table.data tbody tr:last-child td{border-bottom:2px solid var(--ink)}
+table.data td:first-child{color:var(--ink);font-weight:500}
+table.data .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.data small{display:block;font-size:var(--fs-xs);color:var(--muted);font-weight:400}
+table.data .pay{color:var(--above);font-weight:500} table.data .get{color:var(--below);font-weight:500}
+
+/* sources: citation numbers in the text, the list at the end of the page (brain/28 § 11) */
+sup.cite{font-family:var(--sans);font-size:var(--fs-xs);font-weight:500;line-height:0;vertical-align:super;margin-left:1px;color:var(--accent)}
+sup.cite a{color:inherit;text-decoration:none}
+sup.cite a:hover,sup.cite a:focus-visible{text-decoration:underline}
+.sources{border-top:1px solid var(--hair);padding-block:24px 36px}
+.sources-label{font-family:var(--mono);font-size:var(--fs-xs);color:var(--muted);margin-bottom:10px}
+.refs{list-style:none;max-width:110ch;display:grid;gap:6px}
+.refs li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 6px;font-family:var(--sans);font-size:var(--fs-xs);line-height:1.6;color:var(--ink2)}
+.refs .ref-n{color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums}
+.refs .ref-t a{color:var(--ink2);word-break:break-word}
+.refs .ref-use{color:var(--muted)}
+.refs .ref-use::before{content:" · "}
+.refs .ref-back{color:var(--muted);text-decoration:none;padding:0 4px}
+.refs .ref-back:hover,.refs .ref-back:focus-visible{color:var(--ink)}
+.refs li:target{background:var(--accent-t)}
+.notes-list{margin-top:18px;font-size:var(--fs-s);line-height:1.6;color:var(--ink2);max-width:100ch;display:grid;gap:8px}
+
+/* the three rule colours, also inside the reused figures */
+.rule3.green{border-top-color:var(--r-price)} .rule3.clay{border-top-color:var(--r-transfer)} .rule3.purple{border-top-color:var(--r-border)}
+.rule3 h3.g{color:var(--r-price)} .rule3 h3.c{color:var(--r-transfer)} .rule3 h3.p{color:var(--r-border)}
+svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:var(--r-border)}
+.switch[aria-checked="true"] .track{background:var(--ink)}
+#price-chart .need rect{fill:var(--ink)} #price-chart .need line{stroke:var(--ink)} #price-chart .need text{fill:var(--ink)}
+.legend i.need{background:var(--fill2);border-color:var(--ink)}
+
+/* footer: deep ink under a stripe rule */
+.site-foot{background:var(--ink);color:var(--on-ink-muted);font-size:var(--fs-s);line-height:1.6}
+.site-foot::before{content:"";display:block;height:8px;background:var(--stripe)}
+.site-foot a{color:var(--on-ink);text-decoration:none}
+.site-foot a:hover{text-decoration:none;color:var(--on-ink)}
+.site-foot .logo{color:var(--on-ink)}
+.site-foot .logo small{color:var(--on-ink-muted)}
+.foot-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px 56px;padding-block:32px 28px}
+.foot-about p{max-width:60ch;margin-top:14px}
+.foot-about .name{text-wrap:balance;font-style:italic;font-family:var(--serif);font-size:var(--fs-m);line-height:1.5;color:var(--on-ink)}
+.foot-date{font-family:var(--serif);font-size:var(--fs-s);white-space:nowrap}
+.foot-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media (max-width:700px){.foot-side{align-items:flex-start}}
+
+/* section heading sits in the rail, where the number used to be; it stays in view while the section scrolls */
+.section>.container{grid-template-columns:clamp(190px,19vw,260px) minmax(0,1fr)}
+.rail-h{position:sticky;top:calc(var(--head) + 28px + env(safe-area-inset-top,0px));font-size:var(--fs-h2);line-height:1.15;letter-spacing:-.01em;color:var(--ink);max-width:none;padding-top:2px}
+.essay{max-width:66ch}
+.essay>p:first-child{margin-top:0}
+.essay p{font-family:var(--serif);font-size:var(--fs-l);line-height:1.62;color:var(--ink);margin-top:18px;text-wrap:pretty}
+.essay a{color:var(--accent);text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);text-underline-offset:.2em}
+.essay a:hover{text-decoration-color:var(--accent)}
+.essay a:not([href]){text-decoration-line:underline;cursor:pointer}
+@media (max-width:900px){.section>.container{grid-template-columns:minmax(0,1fr)} .rail-h{position:static;font-size:var(--fs-h2)}}
+
+.page-head .lede{font-family:var(--serif)}
+.page-head .lede+.lede{margin-top:12px}
+/* lists in Carl's text (the elicitation page's guarantees) read as the running text: same face, size and colour */
+.essay ul{margin-top:18px;padding-left:1.15em}
+.essay>ul:first-child{margin-top:0}
+.essay li{font-family:var(--serif);font-size:var(--fs-l);line-height:1.62;color:var(--ink);margin-top:10px;text-wrap:pretty}
+.essay li::marker{color:var(--ink2)}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="site-head" role="banner"><div class="container">
+  <a class="logo" href="index.html" aria-label="Themis, home"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><clipPath id="logo-rim"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#logo-rim)"><rect x="0" width="2" height="32" fill="#08306b"/><rect x="2" width="2" height="32" fill="#08519c"/><rect x="4" width="2" height="32" fill="#2171b5"/><rect x="6" width="2" height="32" fill="#4292c6"/><rect x="8" width="2" height="32" fill="#6baed6"/><rect x="10" width="2" height="32" fill="#9ecae1"/><rect x="12" width="2" height="32" fill="#c6dbef"/><rect x="14" width="2" height="32" fill="#deebf7"/><rect x="16" width="2" height="32" fill="#fee0d2"/><rect x="18" width="2" height="32" fill="#fcbba1"/><rect x="20" width="2" height="32" fill="#fc9272"/><rect x="22" width="2" height="32" fill="#fb6a4a"/><rect x="24" width="2" height="32" fill="#ef3b2c"/><rect x="26" width="2" height="32" fill="#cb181d"/><rect x="28" width="2" height="32" fill="#a50f15"/><rect x="30" width="2" height="32" fill="#67000d"/></g><circle cx="16" cy="16" r="13" fill="#0c1a2e"/><path fill="#fff" d="M15 8h2v15h-2zM7 9h18v2H7zM11 23h10v2H11zM8 11h2v5H8zM22 11h2v5h-2zM5 16h8a4 4 0 0 1-8 0zM19 16h8a4 4 0 0 1-8 0z"/></svg><span><b>Themis</b><small>climate cooperation</small></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="vh">Menu</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="l1" d="M3 7h18"/><path class="l2" d="M3 12h18"/><path class="l3" d="M3 17h18"/></svg></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main"><details class="nav-group" id="nav-cooperation"><summary class="nav-btn">Cooperation<svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></summary><ul class="nav-drop"><li><a class="ni" href="cooperation.html"><span class="ni-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 5.5a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0z"/><path d="M7.5 18a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0z"/><path d="M21.5 18a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0z"/><path d="M10.7 7.6L6.3 15.7"/><path d="M13.3 7.6l4.4 8.1"/><path d="M7.5 18h9"/></svg></span><span class="ni-t">Cooperation</span></a></li><li><a class="ni" href="cooperation-games.html"><span class="ni-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4.5 4.5h15v15h-15z"/><path d="M9.5 8.5a1 1 0 1 1-2 0a1 1 0 1 1 2 0z"/><path d="M13 12a1 1 0 1 1-2 0a1 1 0 1 1 2 0z"/><path d="M16.5 15.5a1 1 0 1 1-2 0a1 1 0 1 1 2 0z"/></svg></span><span class="ni-t">Cooperation in games</span></a></li><li><a class="ni" href="cooperation-design.html"><span class="ni-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 12a8 8 0 1 1-16 0a8 8 0 1 1 16 0z"/><path d="M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0z"/><path d="M13 12a1 1 0 1 1-2 0a1 1 0 1 1 2 0z"/></svg></span><span class="ni-t">Design objectives</span></a></li></ul></details><details class="nav-group on" id="nav-commitments"><summary class="nav-btn">Commitments<svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></summary><ul class="nav-drop"><li><a class="ni on" href="commitments.html" aria-current=page><span class="ni-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14.5 12a5.5 5.5 0 1 1-11 0a5.5 5.5 0 1 1 11 0z"/><path d="M20.5 12a5.5 5.5 0 1 1-11 0a5.5 5.5 0 1 1 11 0z"/></svg></span><span class="ni-t">Commitments</span><svg class="ni-ck" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a class="ni" href="commitments-national-benefit.html"><span class="ni-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v16.5"/><path d="M8 20.5h8"/><path d="M4.5 7.5h15"/><path d="M4.5 7.5L2 13.5"/><path d="M4.5 7.5L7 13.5"/><path d="M2 13.5a2.5 2.5 0 0 0 5 0z"/><path d="M19.5 7.5L17 13.5"/><path d="M19.5 7.5L22 13.5"/><path d="M17 13.5a2.5 2.5 0 0 0 5 0z"/></svg></span><span class="ni-t">National Benefit</span></a></li></ul></details><details class="nav-group" id="nav-elicitation"><summary class="nav-btn">Elicitation<svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></summary><ul class="nav-drop"><li><a class="ni" href="elicitation.html"><span class="ni-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 11h16v9.5H4z"/><path d="M8.5 11V3.5h7V11"/><path d="M10.5 6.5h3"/><path d="M10.5 8.5h3"/><path d="M9.5 15h5"/></svg></span><span class="ni-t">Elicitation</span></a></li><li><a class="ni" href="elicitation-quantitative.html"><span class="ni-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11.5 3.5h9v9l-8 8l-9-9z"/><path d="M17.7 7.3a1.2 1.2 0 1 1-2.4 0a1.2 1.2 0 1 1 2.4 0z"/><path d="M8 12l4 4"/></svg></span><span class="ni-t">Quantitative elicitation</span></a></li><li><a class="ni" href="elicitation-simulator.html"><span class="ni-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3.5 3.5v17h17"/><path d="M6.5 6.5c3.5 1.2 7 5.2 12 11"/><path d="M13 10.4a2 2 0 1 0-4 0a2 2 0 1 0 4 0z"/></svg></span><span class="ni-t">Interactive simulator</span></a></li></ul></details><details class="nav-group" id="nav-about"><summary class="nav-btn">About<svg class="chev" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></summary><ul class="nav-drop"><li><a class="ni" href="about.html"><span class="ni-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-17 0a8.5 8.5 0 1 1 17 0z"/><path d="M12 11v5.5"/><path d="M12.4 7.8a.4 .4 0 1 1-.8 0a.4 .4 0 1 1 .8 0z"/></svg></span><span class="ni-t">About</span></a></li><li><a class="ni" href="the-collective.html"><span class="ni-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11.5 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0z"/><path d="M3 19.5c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><path d="M18.5 9a2.5 2.5 0 1 1-5 0a2.5 2.5 0 1 1 5 0z"/><path d="M15.8 14.1c2.9.3 5.2 2.4 5.2 5.4"/></svg></span><span class="ni-t">The collective</span></a></li><li><a class="ni" href="next.html"><span class="ni-ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3.5 19.5h4.5v-4.5h4.5v-4.5h4.5v-4.5h3.5"/></svg></span><span class="ni-t">Next steps</span></a></li></ul></details></nav>
+</div></div>
+<main id="main">
+<div class="page-head"><div class="container">
+  <h1>Commitments</h1>
+  <p class="lede">In Themis, every member makes the same commitment: to a common carbon price, on condition that others do the same. The price is composite. Part of it is kept at home, and part of it is transferred between nations according to their emissions per person. This page explains why the commitment is a price rather than a cap, and why the price must be composite.</p>
+</div></div>
+<section class="section" id="conditional-common-commitments" aria-labelledby="conditional-common-commitments-h"><div class="container"><div class="rail"><h2 class="rail-h" id="conditional-common-commitments-h">Conditional common commitments</h2></div><div class="main-col"><div class="essay"><p>Cooperation over a common good rests on <a href="cooperation.html">conditional common commitments</a>: each nation commits to the same thing as every other member, on condition that they do the same. The condition protects members from exploitation. The common terms avoid bargaining over each nation's share. Among nearly 200 nations, such bargaining would not merely slow an agreement down; it would prevent one altogether.</p>
+
+<p>This leaves an open question: what exactly should nations commit to? There are two candidates. Nations can commit to a quantity, a cap on emissions, or to a price on each tonne emitted.</p></div></div></div></section>
+<section class="section" id="price-not-caps" aria-labelledby="price-not-caps-h"><div class="container"><div class="rail"><h2 class="rail-h" id="price-not-caps-h">Price, not caps</h2></div><div class="main-col"><div class="essay"><p>A cap seems the most direct approach: decide how much may be emitted, and allow no more. In practice, a cap cannot be imposed on its own. Factories and power stations that ran out of allowances would have to stop, and since society cannot do without energy, that is unacceptable. So allowances must be traded, and trading produces a price. This is cap-and-trade, as in the EU and UK Emissions Trading Systems. Every working cap therefore comes with a price, and every price limits emissions. The real distinction is which of the two is set explicitly, and which is left to follow.</p>
+
+<p>There are four reasons to set the price.</p>
+
+<p><strong>A cap is a fixed budget, and dividing a fixed budget is zero-sum.</strong> Once the total is fixed, every tonne one nation is allowed must be denied to another. Each nation gains by arguing for a larger share and loses by every concession, so negotiators become adversaries<sup class="cite"><a href="#ref-1" id="cite-1" aria-label="Source 1">1</a></sup>. A common price has no total to divide. Every member faces the same price, and there are no shares to fight over.</p>
+
+<p><strong>A cap overrides every other effort.</strong> Under a binding cap, total emissions are fixed by the cap. If I put solar panels on my roof, my electricity company needs fewer allowances. It sells the spare allowances to someone else, who emits instead. The environmental effect of my solar panels is nil. The same holds for subsidies for renewables, for national phase-outs of coal, and for any other measure inside the capped sector: each lowers the allowance price, but not total emissions. This is known as the <em>waterbed effect</em>: press down in one place, and emissions rise somewhere else<sup class="cite"><a href="#ref-2" id="cite-2" aria-label="Source 2">2</a></sup>. A price works the other way. Additional efforts add to what the price achieves, so a price can coexist with other initiatives.</p>
+
+<p><strong>A price copes better with uncertainty.</strong> Nobody knows in advance what it will cost to cut emissions. Under a cap, that uncertainty falls on the price. Because the demand for energy changes little with its price, a small change in demand for allowances can move their price a great deal. Under a price, the uncertainty falls on the quantity emitted instead. Weitzman showed that which of the two is better depends on how the damage changes with the quantity<sup class="cite"><a href="#ref-3" id="cite-3" aria-label="Source 3">3</a></sup>. Climate damage depends on the total stock of carbon dioxide accumulated over many decades, not on the emissions of any one year. One tonne more or less in a given year makes almost the same difference as the tonne before it. In that case a price is the better instrument<sup class="cite"><a href="#ref-4" id="cite-4" aria-label="Source 4">4</a></sup>.</p>
+
+<p><strong>Even under a cap, the price is what people see.</strong> Few people could say what the cap in the EU Emissions Trading System is. Many know the allowance price, because it reaches them through their electricity bills and the cost of goods. The price is what drives decisions, and the price is what is debated. Setting it explicitly makes the commitment transparent and easy to check.</p>
+
+<p>The main argument for a cap is certainty about emissions. But what matters for the climate is the cumulative stock, not any single year's emissions, and a price can be revised as evidence accumulates. Caps also have two political advantages, and they should be acknowledged. Under a cap, governments can hand out allowances free of charge, which eases resistance from industry. And a government that names a price takes direct responsibility for it, while under a cap the price appears to be set by the market.</p>
+
+<p>A common price, then. But nations differ greatly in wealth and in emissions per person. How can one price suit them all?</p></div></div></div></section>
+<section class="section" id="composite-pricing" aria-labelledby="composite-pricing-h"><div class="container"><div class="rail"><h2 class="rail-h" id="composite-pricing-h">Composite pricing</h2></div><div class="main-col"><div class="essay"><p>A common commitment must be attractive to nations in widely different circumstances. There are two basic ways to price emissions, and neither works on its own, for opposite reasons.</p>
+
+<p><strong>Domestic pricing.</strong> Each nation charges the price on its own emissions and keeps the revenue. To avoid distorting competition between members, and to avoid reopening bargaining over national terms, the price must be the same everywhere. But wealth per person differs greatly between nations. A price that rich nations could easily bear would be a heavy burden, relative to income, for poorer nations, whose economies typically emit more per euro of output. The revenue stays at home, but the cost of adjusting does not shrink because of it.</p>
+
+<p><strong>Global fee and dividend.</strong> Every nation pays a fee on each tonne it emits into a global pot, and the pot is shared out equally per person. This is easy to justify on grounds of equity: each person has an equal claim on the shared atmosphere. A nation that emits exactly the world average per person gets back what it pays in. A nation emitting more than the average pays in more than it gets back, and a nation emitting less gets back more than it pays in. In effect, fee and dividend is a transfer, per person, from nations emitting more than the world average to nations emitting less. To change behaviour, the fee would have to be substantial, and at such a level the transfers would be very large. Transfers on that scale are politically impossible.</p>
+
+<p>Themis combines the two in a <em>composite price</em>. The domestic part supplies most of the price signal, and its revenue stays at home, where it can be used as each nation chooses, for example to offset the effect of carbon pricing on poorer households. The transfer part is kept much smaller. It needs only to be large enough to make joining worthwhile for nations with low emissions per person, which are paid for their restraint. The commitment is common, but its consequences reflect each nation's circumstances. The balance between the two parts can be explored for individual nations on the <a href="commitments-national-benefit.html">national benefit</a> page.</p>
+
+<p>Neither part is negotiated. Each nation states the terms on which it will join, and a fixed rule, the <a href="elicitation.html">elicitation</a> process, sets the coalition, its carbon price and its transfer rate from those terms.</p></div></div></div></section>
+<section class="section" id="further-reading" aria-labelledby="further-reading-h"><div class="container"><div class="rail"><h2 class="rail-h" id="further-reading-h">Further reading</h2></div><div class="main-col"><div class="essay"><p>The <a href="commitments-national-benefit.html">national benefit</a> page shows, for any nation, whether joining pays at a given price and transfer rate. The <a href="elicitation-simulator.html">elicitation simulator</a> shows what the commitments of a coalition might look like in practice.</p></div></div></div></section>
+<aside class="sources" aria-label="Sources"><div class="container"><p class="sources-label">Sources</p><ol class="refs"><li id="ref-1"><span class="ref-n">1</span><span class="ref-t">Cramton, P. et al. (2015). An International Carbon-Price Commitment Promotes Cooperation. <i>Economics of Energy &amp; Environmental Policy</i> 4(2), 51–64. <a href="https://doi.org/10.5547/2160-5890.4.2.aock" target="_blank" rel="noopener">doi.org/10.5547/2160-5890.4.2.aock</a></span><a class="ref-back" href="#cite-1" aria-label="Back to the text">↑</a></li><li id="ref-2"><span class="ref-n">2</span><span class="ref-t">Perino, G. (2018). New EU ETS Phase 4 Rules Temporarily Puncture Waterbed. <i>Nature Climate Change</i> 8, 262–264. <a href="https://doi.org/10.1038/s41558-018-0120-2" target="_blank" rel="noopener">doi.org/10.1038/s41558-018-0120-2</a></span><a class="ref-back" href="#cite-2" aria-label="Back to the text">↑</a></li><li id="ref-3"><span class="ref-n">3</span><span class="ref-t">Weitzman, M. L. (1974). Prices vs. Quantities. <i>Review of Economic Studies</i> 41(4), 477–491. <a href="https://doi.org/10.2307/2296698" target="_blank" rel="noopener">doi.org/10.2307/2296698</a></span><a class="ref-back" href="#cite-3" aria-label="Back to the text">↑</a></li><li id="ref-4"><span class="ref-n">4</span><span class="ref-t">Newell, R. G. and Pizer, W. A. (2003). Regulating Stock Externalities under Uncertainty. <i>Journal of Environmental Economics and Management</i> 45(2), 416–432. <a href="https://doi.org/10.1016/S0095-0696(02)00016-5" target="_blank" rel="noopener">doi.org/10.1016/S0095-0696(02)00016-5</a></span><a class="ref-back" href="#cite-4" aria-label="Back to the text">↑</a></li></ol></div></aside>
+</main>
+<footer class="site-foot" role="contentinfo"><div class="container foot-row">
+  <div class="foot-about">
+    <a class="logo" href="index.html" aria-label="Themis, home"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><clipPath id="logo-rim-dark"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#logo-rim-dark)"><rect x="0" width="2" height="32" fill="#08306b"/><rect x="2" width="2" height="32" fill="#08519c"/><rect x="4" width="2" height="32" fill="#2171b5"/><rect x="6" width="2" height="32" fill="#4292c6"/><rect x="8" width="2" height="32" fill="#6baed6"/><rect x="10" width="2" height="32" fill="#9ecae1"/><rect x="12" width="2" height="32" fill="#c6dbef"/><rect x="14" width="2" height="32" fill="#deebf7"/><rect x="16" width="2" height="32" fill="#fee0d2"/><rect x="18" width="2" height="32" fill="#fcbba1"/><rect x="20" width="2" height="32" fill="#fc9272"/><rect x="22" width="2" height="32" fill="#fb6a4a"/><rect x="24" width="2" height="32" fill="#ef3b2c"/><rect x="26" width="2" height="32" fill="#cb181d"/><rect x="28" width="2" height="32" fill="#a50f15"/><rect x="30" width="2" height="32" fill="#67000d"/></g><circle cx="16" cy="16" r="13" fill="#16263D"/><path fill="#fff" d="M15 8h2v15h-2zM7 9h18v2H7zM11 23h10v2H11zM8 11h2v5H8zM22 11h2v5h-2zM5 16h8a4 4 0 0 1-8 0zM19 16h8a4 4 0 0 1-8 0z"/></svg><span><b>Themis</b><small>climate cooperation</small></span></a>
+    <p class="name">Themis is the Greek goddess of justice. She represents common consent, not coercion.</p>
+  </div>
+  <div class="foot-side">
+    <span class="foot-date">Updated 9 December 2026</span>
+  </div>
+</div></footer>
+<script>
+
+(function () {
+  'use strict';
+  /* mail links: the address is put together here, so it is not in the page as plain text for harvesters */
+  var addr = 'cer54' + '@' + 'cam.ac.uk';
+  document.querySelectorAll('.js-mail').forEach(function (a) { a.href = 'mailto:' + addr + '?' + a.dataset.q; });
+  document.querySelectorAll('.js-addr').forEach(function (s) { s.textContent = addr; });
+  document.querySelectorAll('.js-copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy address'; }, 1800); };
+      var pick = function () { var s = b.parentNode.querySelector('.js-addr'); var r = document.createRange(); r.selectNodeContents(s); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Selected: press Ctrl+C'; };
+      try { navigator.clipboard.writeText(addr).then(done, pick); } catch (e) { pick(); }
+    });
+  });
+  /* dropdowns: native details/summary (they open without script too); the script keeps one open at a time,
+     closes them on Escape, an outside tap or leaving with Tab, and on narrow screens lists every group open.
+     iPad / iPhone (WebKit, also Chrome there): a tapped link takes no focus, so focus leaves the group with no
+     relatedTarget; closing on that hid the panel before the tap reached the link. Only a move of focus to a known
+     element outside closes it (Tab); outside taps are caught by touchstart, as iOS fires no click on plain page areas.
+     Older iOS (< 14) has no addEventListener on media queries: onMedia falls back to addListener. */
+  var onMedia = function (mq, f) { if (mq.addEventListener) mq.addEventListener('change', f); else if (mq.addListener) mq.addListener(f); };
+  var onOutside = function (f) { document.addEventListener('click', f); document.addEventListener('touchstart', f, { passive: true }); };
+  var nav = document.querySelector('.site-nav');
+  if (nav) {
+    nav.classList.add('js-nav');
+    var groups = [].slice.call(nav.querySelectorAll('.nav-group'));
+    var narrow = matchMedia('(max-width:1080px)');
+    var wide = function () { return !narrow.matches; };
+    var closeAll = function (except) { groups.forEach(function (g) { if (g !== except) g.open = false; }); };
+    var fit = function () {
+      groups.forEach(function (g) { g.open = !wide(); g.querySelector('summary').tabIndex = wide() ? 0 : -1; });
+    };
+    groups.forEach(function (g) {
+      g.addEventListener('toggle', function () { if (g.open && wide()) closeAll(g); });
+      g.addEventListener('focusout', function (e) { if (wide() && e.relatedTarget && !g.contains(e.relatedTarget)) g.open = false; });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !wide()) return;
+      var g = nav.querySelector('.nav-group[open]');
+      if (g) { g.open = false; g.querySelector('summary').focus({ preventScroll: true }); }
+    });
+    onOutside(function (e) { if (wide() && !nav.contains(e.target)) closeAll(); });
+    onMedia(narrow, fit);
+    fit();
+  }
+  /* menu: on narrow screens a burger opens and closes the list of pages */
+  var head = document.querySelector('.site-head'), btn = head && head.querySelector('.menu-btn');
+  if (btn) {
+    head.classList.add('js-menu');
+    var setOpen = function (on) { head.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+    btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && head.classList.contains('open')) { setOpen(false); btn.focus(); } });
+    onOutside(function (e) { if (!head.contains(e.target)) setOpen(false); });
+    onMedia(matchMedia('(min-width:1081px)'), function () { setOpen(false); });
+  }
+})();
+
+
+</script>
+</body>
+</html>
