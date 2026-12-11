@@ -21,5 +21,6 @@ window.THEMIS_MEMBERS = [
   { name: "Keith Redfield" },
   { name: "Rodolphe Sepulchre", affiliation: "KU Leuven" },
   { name: "Dexter Twycross" },
-  { name: "Nikita Zubairov" }
+  { name: "Nikita Zubairov" },
+  { name: "Axel Ockenfels", affiliation: "Adenauer School of Government at the University of Cologne"}
 ];
