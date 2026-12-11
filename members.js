@@ -22,5 +22,6 @@ window.THEMIS_MEMBERS = [
   { name: "Rodolphe Sepulchre", affiliation: "KU Leuven" },
   { name: "Dexter Twycross" },
   { name: "Nikita Zubairov" },
-  { name: "Axel Ockenfels", affiliation: "Adenauer School of Government at the University of Cologne"}
+  { name: "Axel Ockenfels", affiliation: "Adenauer School of Government at the University of Cologne"},
+  { name: "Peter Cramton", affiliation: "University of Maryland"}
 ];
