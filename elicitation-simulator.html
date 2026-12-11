@@ -126,7 +126,7 @@ b,strong{font-weight:500}
   .site-nav .nav-group .nav-btn,.site-nav .nav-group[open] .nav-btn{color:var(--muted)}
   .site-nav.js-nav .nav-btn{pointer-events:none}
   .site-nav.js-nav .chev{display:none}
-  .nav-drop{position:static;width:auto;padding:0;box-shadow:none}
+  .nav-drop{position:static;width:auto;min-width:0;padding:0;box-shadow:none}
   .site-nav .nav-drop a.ni{display:flex;align-items:center;min-height:48px;padding:0;border-bottom:1px solid var(--hair)}
   .ni-ic,.ni-ck{display:none}
   .ni-t{font-size:var(--fs-m)}
@@ -136,9 +136,23 @@ b,strong{font-weight:500}
   .site-head.js-menu .menu-btn{display:flex}
   .site-head.js-menu .site-nav{display:none}
   .site-head.js-menu.open .site-nav{display:flex}
-  /* with script the open menu lies over the page, in the container's measure, instead of pushing the page down */
+  /* with script the open menu lies over the page instead of pushing it down (2026-12-11): from 701 to 1080 px a panel as
+     wide as its longest item (one line each, no minimum), 8 px below the header, its right edge on the burger's, with the ring and
+     shadow of the desktop dropdown; on phones (≤ 700 px) a sheet over the whole screen below the header. Both scroll on
+     their own when the window is too short (--menu-top = the header's bottom edge, set by the script); on phones the
+     page behind is locked (html.menu-open), so a finger on the menu moves the menu. */
   .site-head.js-menu{position:sticky}
-  .site-head.js-menu .site-nav{position:absolute;left:0;right:0;top:100%;margin:0;background:var(--paper);padding:4px max(clamp(16px,4vw,44px),env(safe-area-inset-right,0px)) 16px max(clamp(16px,4vw,44px),env(safe-area-inset-left,0px));box-shadow:0 1px 0 var(--rule),0 12px 24px color-mix(in srgb,var(--ink) 8%,transparent)}
+  .site-head.js-menu .site-nav{position:absolute;top:calc(100% + 8px);right:max(clamp(16px,4vw,44px),env(safe-area-inset-right,0px));left:auto;width:max-content;margin:0;background:var(--paper);padding:4px 20px 12px;
+    max-height:calc(100vh - var(--menu-top,68px) - 24px);max-height:calc(100dvh - var(--menu-top,68px) - 24px);overflow-y:auto;overscroll-behavior:contain;
+    box-shadow:0 0 0 1px var(--rule),0 2px 6px color-mix(in srgb,var(--ink) 6%,transparent),0 12px 32px color-mix(in srgb,var(--ink) 10%,transparent)}
+  .site-head.js-menu .site-nav a,.site-head.js-menu .ni-t{white-space:nowrap}
+}
+@media (max-width:700px){
+  .site-head.js-menu .site-nav{position:fixed;top:var(--menu-top,68px);bottom:0;left:0;right:0;width:auto;max-height:none;-webkit-overflow-scrolling:touch;
+    padding:4px max(clamp(16px,4vw,44px),env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(clamp(16px,4vw,44px),env(safe-area-inset-left,0px));
+    box-shadow:inset 0 1px 0 var(--rule)}
+  .site-head.js-menu .site-nav a,.site-head.js-menu .ni-t{white-space:normal}
+  html.menu-open{overflow:hidden}   /* html only: hidden on body would make body the scroller and unstick the header */
 }
 @media (max-width:1080px) and (prefers-reduced-motion:reduce){.menu-btn path{transition:none}}
 
@@ -747,10 +761,25 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
   var head = document.querySelector('.site-head'), btn = head && head.querySelector('.menu-btn');
   if (btn) {
     head.classList.add('js-menu');
-    var setOpen = function (on) { head.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
-    btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && head.classList.contains('open')) { setOpen(false); btn.focus(); } });
+    /* on phones the open menu is a full-screen sheet: the page behind is locked (html.menu-open; on older iOS, where that
+       is not enough, a finger moving outside the menu is ignored) and the menu scrolls on its own */
+    var phone = matchMedia('(max-width:700px)'), menu = head.querySelector('.site-nav');
+    var isOpen = function () { return head.classList.contains('open'); };
+    var place = function () { head.style.setProperty('--menu-top', Math.max(0, head.getBoundingClientRect().bottom) + 'px'); };
+    var setOpen = function (on) {
+      if (on) place();
+      head.classList.toggle('open', on); btn.setAttribute('aria-expanded', on);
+      document.documentElement.classList.toggle('menu-open', on && phone.matches);
+      if (on && menu) menu.scrollTop = 0;
+    };
+    btn.addEventListener('click', function () { setOpen(!isOpen()); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { setOpen(false); btn.focus(); } });
     onOutside(function (e) { if (!head.contains(e.target)) setOpen(false); });
+    document.addEventListener('touchmove', function (e) {
+      if (isOpen() && phone.matches && !(menu && menu.contains(e.target))) e.preventDefault();
+    }, { passive: false });
+    addEventListener('resize', function () { if (isOpen()) place(); });
+    onMedia(phone, function () { if (isOpen()) setOpen(true); });
     onMedia(matchMedia('(min-width:1081px)'), function () { setOpen(false); });
   }
 })();
