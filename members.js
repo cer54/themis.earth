@@ -24,5 +24,6 @@ window.THEMIS_MEMBERS = [
   { name: "Nikita Zubairov" },
   { name: "Axel Ockenfels", affiliation: "Adenauer School of Government at the University of Cologne"},
   { name: "Peter Cramton", affiliation: "University of Maryland"},
-  { name: "Steven Stoft"}
+  { name: "Steven Stoft"},
+  { name: "John Bunzl", affiliation: "International Simultaneous Policy Organisation"}
 ];
