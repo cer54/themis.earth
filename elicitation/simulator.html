@@ -541,10 +541,10 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
 <main id="main">
 <div class="page-head"><div class="container">
   <h1>Interactive simulator</h1>
-  <p class="lede">Once a year, every nation that is considering joining Themis states the terms on which it would do so: its bid. A fixed rule then combines all the bids into a single outcome: which nations join, at what carbon price, and with what transfers between them. There is no negotiation. This page lets you see that rule at work.</p>
-<p class="lede">You take the seat of one nation for one year. You decide on what terms it would join, the rule combines your bid with those of the rest of the world, and you see what follows: whether your nation joins, what it pays or receives, and who joins with it. If you are new to elicitation, the <a href="/elicitation/quantitative">quantitative elicitation</a> introduces the same rule with a single carbon price, and is a good place to start.</p>
+  <p class="lede">Once a year, every nation that is considering joining Themis states the terms on which it would do so: its bid. A clearing process, published in advance, then combines all the bids into a single outcome: which nations join, at what carbon price, and with what transfers between them. There is no negotiation. This page lets you see clearing at work.</p>
+<p class="lede">You take the seat of one nation for one year. You decide on what terms it would join, clearing combines your bid with those of the rest of the world, and you see what follows: whether your nation joins, what it pays or receives, and who joins with it. If you are new to elicitation, the <a href="/elicitation/quantitative">quantitative elicitation</a> introduces clearing with a single carbon price, and is a good place to start.</p>
 <p class="lede">This page asks more of the reader than the others: there are three numbers to keep track of, and a bid takes some thought. The reward is a working picture of how a global climate coalition could be formed, and its price set, without a single negotiation.</p>
-<p class="lede">The result is not a prediction. Nobody knows what nations would actually bid until they do so. The bids for the rest of the world are our own illustrations, chosen to show how the rule works. What the simulator shows is what <em>would</em> happen if nations bid in a particular way, and how the outcome changes when they bid differently.</p>
+<p class="lede">The result is not a prediction. Nobody knows what nations would actually bid until they do so. The bids for the rest of the world are our own illustrations, chosen to show how clearing works. What the simulator shows is what <em>would</em> happen if nations bid in a particular way, and how the outcome changes when they bid differently.</p>
 </div></div>
 <section class="section" id="numbers" aria-labelledby="numbers-h"><div class="container">
   <div class="rail"><h2 class="rail-h" id="numbers-h">The three numbers</h2></div>
@@ -561,7 +561,7 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
         <li><strong>t+</strong>, the international transfer price paid per tonne above the world average, and</li>
         <li><strong>t−</strong>, the international transfer price received per tonne below it.</li>
       </ul>
-      <p>The rule sets t+, and t− follows from it: whatever the paying members pay is shared out among the receiving members. In the example, t− would be half of t+. The books always balance, and no outside money is needed. So a bid, and an outcome, involves three numbers: p, t+ and t−.</p>
+      <p>Clearing sets t+, and t− follows from it: whatever the paying members pay is shared out among the receiving members. In the example, t− would be half of t+. The books always balance, and no outside money is needed. So a bid, and an outcome, involves three numbers: p, t+ and t−.</p>
     </div>
   </div>
 </div></section>
@@ -615,7 +615,7 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
       </figure>
       <aside class="eg-note" id="noteGuess" aria-label="About the other bids">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 10.5v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/></svg>
-        <p>The grey lines are the bids of the 12 regions. They are not real bids. We drew them to show how the rule works.</p>
+        <p>The grey lines are the bids of the 12 regions. They are not real bids. We drew them to show how clearing works.</p>
       </aside>
       <div class="eg-note drag" id="noteDrag"></div>
     </div>
@@ -662,7 +662,7 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
         <h3 id="how-h">How the elicitation works</h3>
       </div>
       <div class="eg-defs essay">
-        <p>The rule is exactly the one on the <a href="/elicitation/quantitative">quantitative elicitation</a> page. There it chose a single carbon price; here it chooses three numbers, p, t+ and t−, but the idea is the same. The Coalition Authority takes all bids together and finds the outcome that maximises the global average carbon price, subject to three conditions:</p>
+        <p>Clearing works exactly as on the <a href="/elicitation/quantitative">quantitative elicitation</a> page. There it chose a single carbon price; here it chooses three numbers, p, t+ and t−, but the idea is the same. The Coalition Authority takes all bids together and finds the outcome that maximises the global average carbon price, subject to three conditions:</p>
         <ul>
           <li>every member accepts the outcome, given how many others join;</li>
           <li>every nation that would accept it joins, so no willing nation is left out;</li>
@@ -686,7 +686,7 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
         <p class="vh">Maximise p times c plus t+ times c+ plus t− times c−, where p is the carbon price at home, c the share of world emissions that joins, t+ the transfer paid per tonne above the world average, c+ the share of world emissions from members who pay, t− the transfer received per tonne below the world average and c− the share from members who receive.</p>
       </figure>
       <div class="eg-after essay">
-        <p>Here c is the coverage, c+ the part of it from paying members, and c− the part from receiving members. The rule does not ask who receives the money: the domestic price stays at home and the transfers move between members, but each counts equally as a price on emissions.</p>
+        <p>Here c is the coverage, c+ the part of it from paying members, and c− the part from receiving members. The objective does not ask who receives the money: the domestic price stays at home and the transfers move between members, but each counts equally as a price on emissions.</p>
         <p>A higher price on its own does not help if it drives members away, and a broad coalition does not help if its price is negligible. The objective rewards both.</p>
       </div>
     </div>
@@ -697,7 +697,7 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
   <div class="rail"><h2 class="rail-h" id="leaves-out-h">What the simulator leaves out</h2></div>
   <div class="main-col">
     <div class="essay">
-      <p>The simulator shows one year. In Themis the elicitation is repeated each year, so nations can adjust their bids in the light of what others did the year before. The regions bid as single players, where in reality each nation would bid on its own. And the bids of the rest of the world are illustrations, not estimates. The purpose is to show how a fixed rule can turn many different national positions into one common commitment, without negotiation.</p>
+      <p>The simulator shows one year. In Themis elicitation is repeated each year, so nations can adjust their bids in the light of what others did the year before. The regions bid as single players, where in reality each nation would bid on its own. And the bids of the rest of the world are illustrations, not estimates. The purpose is to show how elicitation can turn many different national positions into one common commitment, without negotiation.</p>
     </div>
   </div>
 </div></section>
@@ -1222,7 +1222,7 @@ function renderNotes(){
     line: 'Each grey line is the bid of one of the 12 regions, drawn halfway between its two conditional lines.',
     cond: 'The grey lines are the bids of the 12 regions.'};
   const gico = $('noteGuess').querySelector('svg').outerHTML;
-  $('noteGuess').innerHTML = gico + stack(Object.fromEntries(MODES.map(m => [m, `<p>${GUESS[m]} They are not real bids. We drew them to show how the rule works.</p>`])), st.mode);
+  $('noteGuess').innerHTML = gico + stack(Object.fromEntries(MODES.map(m => [m, `<p>${GUESS[m]} They are not real bids. We drew them to show how clearing works.</p>`])), st.mode);
 }
 
 // the points of the two lines may touch but never pass each other, so the region at 85 % holds the region at 50 %
