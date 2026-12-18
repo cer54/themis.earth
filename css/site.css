@@ -22,7 +22,7 @@
   --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
   /* type scale: the only sizes on the site (see brain/28_website_design.md) */
   --fs-xs:12px; --fs-s:14px; --fs-m:16px; --fs-l:clamp(19px,1.7vw,21px); --fs-xl:24px; --fs-h2:30px;
-  --fs-h1:clamp(40px,5.6vw,68px); --fs-display:clamp(48px,7.4vw,104px);
+  --fs-h1:clamp(40px,5.6vw,68px); --fs-display:clamp(48px,7.4vw,min(104px,8vh));
   --maxw:1240px; --rail:170px; --gap:clamp(24px,4vw,64px); --head:64px;
   /* vertical space above and below every section, the one spacing value for sections on all pages */
   --sec-pad:clamp(40px,4.5vw,64px);
