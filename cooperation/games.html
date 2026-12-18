@@ -175,7 +175,7 @@ commitment.</li>
 (function () {
   'use strict';
   /* mail links: the address is put together here, so it is not in the page as plain text for harvesters */
-  var addr = 'cer54' + '@' + 'cam.ac.uk';
+  var addr = 'info' + '@' + 'themis.earth';
   document.querySelectorAll('.js-mail').forEach(function (a) { a.href = 'mailto:' + addr + '?' + a.dataset.q; });
   document.querySelectorAll('.js-addr').forEach(function (s) { s.textContent = addr; });
   document.querySelectorAll('.js-copy').forEach(function (b) {
