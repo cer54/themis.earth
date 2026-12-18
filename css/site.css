@@ -401,12 +401,18 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
 .site-foot a:hover{text-decoration:none;color:var(--on-ink)}
 .site-foot .logo{color:var(--on-ink)}
 .site-foot .logo small{color:var(--on-ink-muted)}
-.foot-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px 56px;padding-block:32px 28px}
-.foot-about p{max-width:60ch;margin-top:14px}
-.foot-about .name{text-wrap:balance;font-style:italic;font-family:var(--serif);font-size:var(--fs-m);line-height:1.5;color:var(--on-ink)}
+.foot-row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding-block:32px 28px}
 .foot-date{font-family:var(--serif);font-size:var(--fs-s);white-space:nowrap}
-.foot-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-@media (max-width:700px){.foot-side{align-items:flex-start}}
+/* copyright, licence, privacy and contact: one quiet line beside the logo */
+.foot-legal{font-size:var(--fs-s);color:var(--on-ink-muted)}
+.foot-legal a{white-space:nowrap}
+.foot-legal a:hover,.foot-legal a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+/* footer as two independent lines (logo · legal, motto · date), so each long item shares its line only with a short one;
+   a line that no longer fits wraps on its own, left-aligned */
+.foot-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 40px}
+.foot-line:first-child{align-items:center}
+@media (max-width:900px){.foot-line,.foot-line:first-child{flex-direction:column;align-items:flex-start}}
+.foot-line .name{text-wrap:balance;font-style:italic;font-family:var(--serif);font-size:var(--fs-m);line-height:1.5;color:var(--on-ink)}
 
 /* section heading sits in the rail, where the number used to be; it stays in view while the section scrolls */
 .section>.container{grid-template-columns:clamp(190px,19vw,260px) minmax(0,1fr)}
