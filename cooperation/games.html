@@ -14,287 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
 <style>
-/* Hallmark · component: nav dropdown · genre: editorial · theme: Stripes (project tokens, brain/28_website_design.md) · states: 8 · contrast: pass · v2.0.0 */
-/* critique: the group label looks and sits exactly like the old links; the dropdown is a plain white panel with one defined edge under the stripe rule. */
-/* waive 67: .logo b is the THEMIS wordmark, the one all-caps text the design system allows (28 § 5), not a label. waive 7b: --paper is white by design (28 § 7). */
-/* answered: disabled, loading, error and success do not apply to navigation links. */
-/* Design system "Stripes". Layout: a reading page. The warming stripes open it; a stripe rule marks the brand (header,
-   page heads, footer). Sections alternate white and a pale stripe-blue, each with a numbered rail on the left.
-   Colour carries meaning: blue = below the world average per person (receives), red = above (pays); teal, ochre and plum
-   are the three rules (price at home, transfers, border). Newsreader for reading type, Plex Sans for text, Plex Mono for data. */
-:root{color-scheme:light;
-  --paper:#FFFFFF; --paper-2:#F1F5FA; --ink:#0C1A2E; --ink2:#2E3D52; --muted:#5B6878; --rule:#D5DDE7; --hair:#E7ECF2;
-  --fill:#EEF2F7; --fill2:#DCE3EC; --accent:#08519C; --accent-dk:#08306B; --accent-t:#DEEBF7;
-  --on-ink:#FFFFFF; --on-ink-muted:#A9B7C8;
-  --below:#2171B5; --below-t:#DEEBF7; --above:#CB181D; --above-t:#FEE0D2;
-  /* the three rules: price at home = slate (stays at home, neutral), transfers = red in / blue out, border = darkest red */
-  --r-price:#5B6878; --r-transfer:#08519C; --r-border:#67000D; --r-price-t:#EEF2F7; --r-price-2:#A9B7C8; --r-price-3:#5B6878;
-  --green:#2171B5; --clay:#CB181D; --blue:#08519C; --purple:#67000D; --grey:#8592A3;
-  --green-t:#DEEBF7; --clay-t:#FEE0D2; --purple-t:#FEE0D2; --blue-t:#DEEBF7;
-  --ph-line:#6BAED6; --ph-bg:#F1F5FA; --ph-ink:#08306B;
-  --stripe:linear-gradient(90deg,#08306b 0.00% 6.25%,#08519c 6.25% 12.50%,#2171b5 12.50% 18.75%,#4292c6 18.75% 25.00%,#6baed6 25.00% 31.25%,#9ecae1 31.25% 37.50%,#c6dbef 37.50% 43.75%,#deebf7 43.75% 50.00%,#fee0d2 50.00% 56.25%,#fcbba1 56.25% 62.50%,#fc9272 62.50% 68.75%,#fb6a4a 68.75% 75.00%,#ef3b2c 75.00% 81.25%,#cb181d 81.25% 87.50%,#a50f15 87.50% 93.75%,#67000d 93.75% 100.00%);
-  --serif:'Newsreader','Iowan Old Style',Georgia,serif;
-  --sans:'IBM Plex Sans','Helvetica Neue',Arial,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
-  /* type scale: the only sizes on the site (see brain/28_website_design.md) */
-  --fs-xs:12px; --fs-s:14px; --fs-m:16px; --fs-l:clamp(19px,1.7vw,21px); --fs-xl:24px; --fs-h2:30px;
-  --fs-h1:clamp(40px,5.6vw,68px); --fs-display:clamp(48px,7.4vw,104px);
-  --maxw:1240px; --rail:170px; --gap:clamp(24px,4vw,64px); --head:64px;
-  /* vertical space above and below every section, the one spacing value for sections on all pages */
-  --sec-pad:clamp(40px,4.5vw,64px);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 16px + env(safe-area-inset-top,0px))}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
-body{background:var(--paper);color:var(--ink);font:400 var(--fs-m)/1.62 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-body>main{flex:1 0 auto;width:100%;min-width:0}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
-a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
-a:hover{color:var(--accent-dk)}
-main a:not([href]){cursor:pointer}
-.more a:not([href]){text-decoration:underline}
-b,strong{font-weight:500}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.container{max-width:var(--maxw);margin:0 auto;padding-left:max(clamp(16px,4vw,44px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,44px),env(safe-area-inset-right,0px))}
-.container.wide{max-width:1720px}
-.skip{position:absolute;left:-9999px;top:0;z-index:40;background:var(--ink);color:var(--on-ink);padding:10px 14px}
-.skip:focus{left:16px;top:16px}
-.sym{font-family:var(--serif);font-style:italic;font-weight:500;white-space:nowrap;font-size:1.06em}
-.num{font-variant-numeric:tabular-nums}
-.ref{font-size:.72em;text-decoration:none;font-variant-numeric:tabular-nums;margin-left:2px;vertical-align:.32em;line-height:0;font-family:var(--sans)}
-.stripe-rule{height:5px;background:var(--stripe)}
-
-/* placeholders for running text still to be written: dashed, labelled, never mistaken for final copy */
-.ph{border:1.5px dashed var(--ph-line);background:var(--ph-bg);border-radius:2px;padding:12px 16px 14px;margin-top:18px;max-width:72ch}
-.ph-label{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:var(--fs-xs);font-weight:400;color:var(--ph-ink)}
-.ph-label i{width:8px;height:8px;border-radius:50%;background:var(--ph-line);flex:none}
-.ph ul{margin-top:8px;padding-left:18px;display:grid;gap:4px}
-.ph li{font-size:var(--fs-s);line-height:1.5;color:var(--ink2)}
-.ph li::marker{color:var(--ph-line)}
-
-/* header: white, with the stripe rule as the brand line */
-.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper)}
-.site-head .container{display:flex;align-items:center;gap:10px 32px;min-height:var(--head)}
-.site-head::after{content:"";display:block;height:4px;background:var(--stripe)}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
-.logo svg{display:block}
-.logo b{display:block;font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);line-height:1;letter-spacing:.2em;text-transform:uppercase}
-.logo small{display:block;font-family:var(--serif);font-style:italic;font-size:var(--fs-s);line-height:1;color:var(--muted);margin-top:4px}
-.site-nav{display:flex;gap:28px;margin-left:auto;align-self:stretch;min-width:0}
-.site-nav a{display:flex;align-items:center;font-size:var(--fs-s);font-weight:500;color:var(--ink2);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
-.site-nav a:hover{color:var(--ink)}
-.site-nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
-.nav-group{position:relative;display:flex;align-self:stretch}
-.nav-btn{display:flex;align-items:center;gap:8px;font:500 var(--fs-s)/1 var(--sans);color:var(--ink2);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;list-style:none;user-select:none}
-.nav-btn::-webkit-details-marker{display:none}
-.nav-btn:hover,.nav-btn:active,.nav-group[open] .nav-btn{color:var(--ink)}
-.nav-group.on .nav-btn{color:var(--ink);border-bottom-color:var(--ink)}
-.chev{flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.nav-group[open] .chev{transform:rotate(180deg)}
-/* the panel floats 8 px below the stripe rule: square corners like every box on the site, lifted by a hairline ring and a
-   soft shadow (the same shadow as the phone menu); items are inset blocks: icon tile, title, a check on
-   the current page. The icon tile's left edge sits on the label's left edge. */
-.nav-drop{list-style:none;position:absolute;top:calc(100% + 12px);left:-16px;z-index:21;width:max-content;min-width:240px;padding:8px;background:var(--paper);
-  box-shadow:0 0 0 1px var(--rule),0 2px 6px color-mix(in srgb,var(--ink) 6%,transparent),0 12px 32px color-mix(in srgb,var(--ink) 10%,transparent)}
-.nav-group:last-of-type .nav-drop{left:auto;right:-16px}
-.site-nav .nav-drop a.ni{display:grid;grid-template-columns:32px minmax(0,1fr) 16px;align-items:center;gap:12px;padding:8px;border:0;color:var(--ink2);white-space:normal}
-.ni-ic{display:grid;place-items:center;width:32px;height:32px;background:var(--paper-2);color:var(--ink2)}
-.ni-ic svg,.ni-ck{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.ni-t{font:500 var(--fs-s)/1.3 var(--sans);color:var(--ink)}
-.ni-ck{color:var(--ink)}
-.site-nav .nav-drop a.ni:hover,.site-nav .nav-drop a.ni.on{background:var(--paper-2)}
-.site-nav .nav-drop a.ni:hover .ni-ic,.site-nav .nav-drop a.ni.on .ni-ic{background:var(--paper);color:var(--ink)}
-.site-nav .nav-drop a.ni:active{background:var(--fill)}
-.site-nav .nav-drop a.ni:focus-visible{outline-offset:-2px}
-
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.menu-btn{display:none;margin-left:auto;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:0;padding:0;color:var(--ink);cursor:pointer}
-.menu-btn path{stroke:currentColor;stroke-width:1.75;stroke-linecap:round;transform-origin:12px 12px;transition:transform .2s,opacity .2s}
-.menu-btn[aria-expanded="true"] .l1{transform:translateY(5px) rotate(45deg)}
-.menu-btn[aria-expanded="true"] .l2{opacity:0}
-.menu-btn[aria-expanded="true"] .l3{transform:translateY(-5px) rotate(-45deg)}
-
-/* below 1080 px the menu no longer fits next to the logo: the menu folds into a burger;
-   without script the links stay listed below the logo */
-@media (max-width:1080px){
-  .site-nav{flex:1 0 100%;flex-direction:column;gap:0;margin:0 0 8px}
-  .site-nav a{min-height:48px;border-bottom:1px solid var(--hair);font-size:var(--fs-m)}
-  .site-nav a.on{border-bottom-color:var(--hair);box-shadow:inset 3px 0 0 var(--ink);padding-left:12px}
-  .nav-group{display:block}
-  .nav-btn{font-family:var(--mono);font-size:var(--fs-xs);font-weight:400;color:var(--muted);border:0;padding:16px 0 2px}
-  .site-nav .nav-group .nav-btn,.site-nav .nav-group[open] .nav-btn{color:var(--muted)}
-  .site-nav.js-nav .nav-btn{pointer-events:none}
-  .site-nav.js-nav .chev{display:none}
-  .nav-drop{position:static;width:auto;min-width:0;padding:0;box-shadow:none}
-  .site-nav .nav-drop a.ni{display:flex;align-items:center;min-height:48px;padding:0;border-bottom:1px solid var(--hair)}
-  .ni-ic,.ni-ck{display:none}
-  .ni-t{font-size:var(--fs-m)}
-  .site-nav .nav-drop a.ni:hover,.site-nav .nav-drop a.ni.on{background:none}
-  .site-nav .nav-drop a.ni.on{padding-left:12px;box-shadow:inset 3px 0 0 var(--ink)}
-  .site-head .container{flex-wrap:wrap}
-  .site-head.js-menu .menu-btn{display:flex}
-  .site-head.js-menu .site-nav{display:none}
-  .site-head.js-menu.open .site-nav{display:flex}
-  /* with script the open menu lies over the page instead of pushing it down (2026-12-11): from 701 to 1080 px a panel as
-     wide as its longest item (one line each, no minimum), 8 px below the header, its right edge on the burger's, with the ring and
-     shadow of the desktop dropdown; on phones (≤ 700 px) a sheet over the whole screen below the header. Both scroll on
-     their own when the window is too short (--menu-top = the header's bottom edge, set by the script); on phones the
-     page behind is locked (html.menu-open), so a finger on the menu moves the menu. */
-  .site-head.js-menu{position:sticky}
-  .site-head.js-menu .site-nav{position:absolute;top:calc(100% + 8px);right:max(clamp(16px,4vw,44px),env(safe-area-inset-right,0px));left:auto;width:max-content;margin:0;background:var(--paper);padding:4px 20px 12px;
-    max-height:calc(100vh - var(--menu-top,68px) - 24px);max-height:calc(100dvh - var(--menu-top,68px) - 24px);overflow-y:auto;overscroll-behavior:contain;
-    box-shadow:0 0 0 1px var(--rule),0 2px 6px color-mix(in srgb,var(--ink) 6%,transparent),0 12px 32px color-mix(in srgb,var(--ink) 10%,transparent)}
-  .site-head.js-menu .site-nav a,.site-head.js-menu .ni-t{white-space:nowrap}
-}
-@media (max-width:700px){
-  .site-head.js-menu .site-nav{position:fixed;top:var(--menu-top,68px);bottom:0;left:0;right:0;width:auto;max-height:none;-webkit-overflow-scrolling:touch;
-    padding:4px max(clamp(16px,4vw,44px),env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(clamp(16px,4vw,44px),env(safe-area-inset-left,0px));
-    box-shadow:inset 0 1px 0 var(--rule)}
-  .site-head.js-menu .site-nav a,.site-head.js-menu .ni-t{white-space:normal}
-  html.menu-open{overflow:hidden}   /* html only: hidden on body would make body the scroller and unstick the header */
-}
-@media (max-width:1080px) and (prefers-reduced-motion:reduce){.menu-btn path{transition:none}}
-
-/* buttons: two kinds only. primary = the main action of a block (solid ink); secondary = everything else (outlined) */
-.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 16px;font:500 var(--fs-s)/1.2 var(--sans);border-radius:0;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;transition:background .15s,color .15s}
-.button.primary{background:var(--ink);color:var(--on-ink)}
-.button.primary:hover{background:var(--accent-dk);border-color:var(--accent-dk);color:var(--on-ink)}
-.button.secondary{background:var(--paper);color:var(--ink)}
-.button.secondary:hover{background:var(--ink);color:var(--on-ink)}
-.button:disabled{background:var(--paper);color:var(--muted);border-color:var(--rule);cursor:default}
-.button .arr{flex:none}
-.contact{font-size:var(--fs-s);color:var(--muted);margin-top:12px;line-height:1.5}
-.addr{font-family:var(--sans);font-size:var(--fs-s);color:var(--ink);user-select:all;-webkit-user-select:all;white-space:nowrap}
-.copy{appearance:none;border:1px solid var(--rule);background:var(--paper);border-radius:0;font:500 var(--fs-xs) var(--sans);color:var(--ink2);padding:3px 9px;margin-left:6px;cursor:pointer;vertical-align:1px}
-.copy:hover{border-color:var(--grey)}
-
-/* type */
-h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--ink);text-wrap:balance}
-h2{font-size:var(--fs-h2);line-height:1.15;letter-spacing:-.012em;max-width:24ch}
-h3{font-size:var(--fs-xl);line-height:1.25;font-weight:500}
-.h-small{font-size:var(--fs-h2)}
-.eyebrow,.sec-label,.type,.label{font-family:var(--mono);font-weight:400;font-size:var(--fs-xs);letter-spacing:0;text-transform:none}
-.prose p,.prose li{font-size:var(--fs-m);line-height:1.65;color:var(--ink2);max-width:66ch;text-wrap:pretty}
-.prose p+p{margin-top:14px}
-.intro{font-family:var(--serif);font-size:var(--fs-l)!important;line-height:1.55!important;color:var(--ink2);margin-top:16px;max-width:60ch}
-.src{font-size:var(--fs-s);line-height:1.55;color:var(--muted);margin-top:14px;max-width:120ch;text-wrap:pretty}
-
-/* sections: numbered rail + main column; every other section on the pale stripe-blue */
-.section{padding-block:var(--sec-pad)}
-main>.section:nth-of-type(odd){background:var(--paper-2)}
-main>.section.hero{background:var(--paper)}
-/* a page that opens with a hero section (the main page): count from the section after it, so the first section is pale too */
-main>.section.hero~.section:nth-of-type(odd){background:var(--paper)}
-main>.section.hero~.section:nth-of-type(even){background:var(--paper-2)}
-.section>.container{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:20px var(--gap)}
-.rail{padding-top:4px}
-.sec-label{color:var(--muted);display:grid;gap:4px;position:sticky;top:calc(var(--head) + 28px + env(safe-area-inset-top,0px))}
-.sec-label i{font-family:var(--serif);font-style:normal;font-weight:400;font-size:var(--fs-h2);line-height:.9;letter-spacing:0;color:var(--n,var(--accent));text-transform:none}
-.main-col{min-width:0}
-.full{grid-column:1/-1;min-width:0}
-@media (max-width:900px){.section>.container{grid-template-columns:minmax(0,1fr)} .rail{padding-top:0} .sec-label{position:static;display:flex;align-items:baseline;gap:12px} .sec-label i{font-size:var(--fs-h2)}}
-@media (max-width:700px){:root{--sec-pad:36px}}
-
-/* figures */
-.figure{margin-top:36px}
-.fig-cap{display:flex;justify-content:space-between;align-items:flex-end;gap:8px 24px;flex-wrap:wrap;margin-bottom:14px}
-.fig-cap .ft{font-family:var(--serif);font-size:var(--fs-l);font-weight:500;color:var(--ink);line-height:1.25}
-.fig-cap .fs{font-size:var(--fs-s);color:var(--muted);margin-top:3px;max-width:80ch}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--fs-s);color:var(--ink2)}
-.key span{display:inline-flex;align-items:center;gap:7px}
-.key i{width:13px;height:13px;flex:none}
-
-/* further reading: a plain list */
-.more{margin-top:32px;padding-top:14px;border-top:1px solid var(--rule);max-width:84ch}
-.more-h{font-family:var(--mono);font-weight:400;font-size:var(--fs-xs);color:var(--muted)}
-.more ul{list-style:none;display:grid;gap:6px;margin-top:8px}
-.more li{font-size:var(--fs-m);line-height:1.5;color:var(--ink2);padding-left:18px;position:relative}
-.more li::before{content:"→";position:absolute;left:0;color:var(--accent)}
-.more li a{font-weight:500}
-.more .d{color:var(--muted);font-size:var(--fs-s)}
-
-/* page head (detail pages) */
-.page-head{background:var(--paper);padding-block:clamp(36px,5vw,64px) clamp(32px,4vw,52px)}
-.page-head h1{font-size:var(--fs-h1);line-height:1.02;letter-spacing:-.015em;margin-top:16px;max-width:20ch}
-.page-head .lede{font-family:var(--serif);font-size:var(--fs-l);line-height:1.55;color:var(--ink2);margin-top:18px;max-width:64ch}
-.page-head .ph{margin-top:20px}
-.draft-note{display:inline-flex;gap:10px;align-items:baseline;margin-top:22px;font-size:var(--fs-s);line-height:1.5;color:var(--ink2);background:var(--paper);border-left:3px solid var(--accent);padding:9px 14px;max-width:80ch}
-.draft-note b{color:var(--accent);font-family:var(--mono);font-weight:400;font-size:var(--fs-xs);flex:none}
-
-/* tables */
-.table-scroll{overflow-x:auto;margin-top:26px}
-table.data{width:100%;border-collapse:collapse;font-size:var(--fs-s);line-height:1.45;background:transparent}
-table.data th{font-size:var(--fs-s);font-weight:500;color:var(--ink2);text-align:left;padding:0 16px 10px 0;border-bottom:2px solid var(--ink);vertical-align:bottom}
-table.data td{padding:11px 16px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink2)}
-table.data tbody tr:last-child td{border-bottom:2px solid var(--ink)}
-table.data td:first-child{color:var(--ink);font-weight:500}
-table.data .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-table.data small{display:block;font-size:var(--fs-xs);color:var(--muted);font-weight:400}
-table.data .pay{color:var(--above);font-weight:500} table.data .get{color:var(--below);font-weight:500}
-
-/* sources: citation numbers in the text, the list at the end of the page (brain/28 § 11) */
-sup.cite{font-family:var(--sans);font-size:var(--fs-xs);font-weight:500;line-height:0;vertical-align:super;margin-left:1px;color:var(--accent)}
-sup.cite a{color:inherit;text-decoration:none}
-sup.cite a:hover,sup.cite a:focus-visible{text-decoration:underline}
-.sources{border-top:1px solid var(--hair);padding-block:24px 36px}
-.sources-label{font-family:var(--mono);font-size:var(--fs-xs);color:var(--muted);margin-bottom:10px}
-.refs{list-style:none;max-width:110ch;display:grid;gap:6px}
-.refs li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 6px;font-family:var(--sans);font-size:var(--fs-xs);line-height:1.6;color:var(--ink2)}
-.refs .ref-n{color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums}
-.refs .ref-t a{color:var(--ink2);word-break:break-word}
-.refs .ref-use{color:var(--muted)}
-.refs .ref-use::before{content:" · "}
-.refs .ref-back{color:var(--muted);text-decoration:none;padding:0 4px}
-.refs .ref-back:hover,.refs .ref-back:focus-visible{color:var(--ink)}
-.refs li:target{background:var(--accent-t)}
-.notes-list{margin-top:18px;font-size:var(--fs-s);line-height:1.6;color:var(--ink2);max-width:100ch;display:grid;gap:8px}
-
-/* the three rule colours, also inside the reused figures */
-.rule3.green{border-top-color:var(--r-price)} .rule3.clay{border-top-color:var(--r-transfer)} .rule3.purple{border-top-color:var(--r-border)}
-.rule3 h3.g{color:var(--r-price)} .rule3 h3.c{color:var(--r-transfer)} .rule3 h3.p{color:var(--r-border)}
-svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:var(--r-border)}
-.switch[aria-checked="true"] .track{background:var(--ink)}
-#price-chart .need rect{fill:var(--ink)} #price-chart .need line{stroke:var(--ink)} #price-chart .need text{fill:var(--ink)}
-.legend i.need{background:var(--fill2);border-color:var(--ink)}
-
-/* footer: deep ink under a stripe rule */
-.site-foot{background:var(--ink);color:var(--on-ink-muted);font-size:var(--fs-s);line-height:1.6}
-.site-foot::before{content:"";display:block;height:8px;background:var(--stripe)}
-.site-foot a{color:var(--on-ink);text-decoration:none}
-.site-foot a:hover{text-decoration:none;color:var(--on-ink)}
-.site-foot .logo{color:var(--on-ink)}
-.site-foot .logo small{color:var(--on-ink-muted)}
-.foot-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px 56px;padding-block:32px 28px}
-.foot-about p{max-width:60ch;margin-top:14px}
-.foot-about .name{text-wrap:balance;font-style:italic;font-family:var(--serif);font-size:var(--fs-m);line-height:1.5;color:var(--on-ink)}
-.foot-date{font-family:var(--serif);font-size:var(--fs-s);white-space:nowrap}
-.foot-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-@media (max-width:700px){.foot-side{align-items:flex-start}}
-
-/* section heading sits in the rail, where the number used to be; it stays in view while the section scrolls */
-.section>.container{grid-template-columns:clamp(190px,19vw,260px) minmax(0,1fr)}
-.rail-h{position:sticky;top:calc(var(--head) + 28px + env(safe-area-inset-top,0px));font-size:var(--fs-h2);line-height:1.15;letter-spacing:-.01em;color:var(--ink);max-width:none;padding-top:2px}
-.essay{max-width:66ch}
-.essay>p:first-child{margin-top:0}
-.essay p{font-family:var(--serif);font-size:var(--fs-l);line-height:1.62;color:var(--ink);margin-top:18px;text-wrap:pretty}
-.essay a{color:var(--accent);text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);text-underline-offset:.2em}
-.essay a:hover{text-decoration-color:var(--accent)}
-.essay a:not([href]){text-decoration-line:underline;cursor:pointer}
-@media (max-width:900px){.section>.container{grid-template-columns:minmax(0,1fr)} .rail-h{position:static;font-size:var(--fs-h2)}}
-
-.page-head .lede{font-family:var(--serif)}
-.page-head .lede+.lede{margin-top:12px}
-/* lists in Carl's text (the elicitation page's guarantees) read as the running text: same face, size and colour */
-.essay ul{margin-top:18px;padding-left:1.15em}
-.essay>ul:first-child{margin-top:0}
-.essay li{font-family:var(--serif);font-size:var(--fs-l);line-height:1.62;color:var(--ink);margin-top:10px;text-wrap:pretty}
-.essay li::marker{color:var(--ink2)}
-
 /* The "Cooperation in games" page: Carl's text (content/games.html) with the two games in place of its two numbered lists.
-   Each game starts with the other 99 pledging at random; the button lets them react to the outcome
-   (independent: once, everyone else drops to about nothing; common: as often as you like, everyone else pledges just above you). */
+   Each game starts with the other 99 committing at random; the button lets them react to the outcome
+   (independent: once, everyone else drops to about nothing; common: as often as you like, everyone else commits just above you). */
 .essay:empty{display:none}
 .essay b.neg{color:var(--above)}
 .cg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 40px;margin:6px 0 30px;padding:24px 0 26px;border-block:1px solid var(--rule)}
@@ -341,7 +65,6 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
 .cg svg .bar{fill:var(--r-price-2)} .cg svg .bar.me{fill:var(--above)}
 .cg svg .lvl{stroke:var(--ink);stroke-dasharray:6 4;stroke-width:1.4}
 .cg svg .lvlt{font-size:var(--fs-xs);font-weight:500;fill:var(--ink)}
-
 </style>
 </head>
 <body>
@@ -356,14 +79,14 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
   <h1>Cooperation in games</h1>
   <p class="lede">One of the best ways to understand the power and properties of cooperation is through illustrative games. They strip away some of the complexities to highlight the principles. Here we consider two games, the <em>independent commitment</em> game and the <em>common commitment</em> game, which highlight how cooperation can be undermined or promoted.</p>
 </div></div>
-<section class="section" id="the-independent-commitment-game" aria-labelledby="the-independent-commitment-game-h"><div class="container"><div class="rail"><h2 class="rail-h" id="the-independent-commitment-game-h">The independent commitment game</h2></div><div class="main-col"><div class="essay"></div><div class="cg" id="cg1" data-g="1">
+<section class="section" id="the-independent-commitment-game" aria-labelledby="the-independent-commitment-game-h"><div class="container"><div class="rail"><h2 class="rail-h" id="the-independent-commitment-game-h">The independent commitment game</h2></div><div class="main-col"><div class="essay"><p>In the independent commitment game, players can commit an amount of their choice to a common pot. The pot doubles, and is shared evenly between all players. 100 players take part, each with &euro;1.00.</p></div><div class="cg" id="cg1" data-g="1">
   <div class="cg-left">
     <ol class="rules">
-<li>Players pledge an amount of their choice to a common pot.</li>
+<li>Players commit an amount of their choice to a common pot.</li>
 <li>The pot doubles.</li>
-<li>The pot is divided evenly between all players, regardless of what they pledged.</li>
+<li>The pot is divided evenly between all players, regardless of what they committed.</li>
 </ol>
-    <div class="ctl"><label for="cg1-you">You pledge</label><output id="cg1-yv" for="cg1-you"></output>
+    <div class="ctl"><label for="cg1-you">You commit</label><output id="cg1-yv" for="cg1-you"></output>
       <input type="range" id="cg1-you" min="0" max="1" step="0.01"></div>
     <div class="nums" id="cg1-nums" aria-live="polite"></div>
     <div class="cg-round">
@@ -375,16 +98,16 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
     </div>
   </div>
   <div class="cg-right">
-    <div><div class="ch-t">Your money at the end</div><div class="ch-s">What you end with for each pledge you could make, given the others' pledges.<b class="g1">The line falls. Your pledge never pays; only the others' pledges lift you above €1.</b><b class="g2">The line rises until your pledge reaches the lowest of the others' pledges, then it is flat. You never end below €1.</b></div><div class="chart" id="cg1-curve"></div></div>
-    <div><div class="ch-t">Who pledges what</div><div class="ch-s">One bar per player, sorted from lowest to highest pledge.</div><div class="chart" id="cg1-bars"></div></div>
+    <div><div class="ch-t">Your money at the end</div><div class="ch-s">What you end with for each amount you could commit, given the others' commitments.<b class="g1">The line falls. Your commitment never pays; only the others' commitments lift you above €1.</b><b class="g2">The line rises until your commitment reaches the lowest of the others' commitments, then it is flat. You never end below €1.</b></div><div class="chart" id="cg1-curve"></div></div>
+    <div><div class="ch-t">Who commits what</div><div class="ch-s">One bar per player, sorted from lowest to highest commitment.</div><div class="chart" id="cg1-bars"></div></div>
   </div>
 </div><div class="essay">
 
-<p>Pledging is voluntary, representing sovereign nations. The pot doubling accounts for mitigation being cheaper than the consequences of unmitigated climate change. Even division of the pot represents the fact that climate change affects all nations. 100 players take part, each with &euro;1.00.</p>
+<p>How much to commit is voluntary, representing sovereign nations. The pot doubling accounts for mitigation being cheaper than the consequences of unmitigated climate change. Even division of the pot represents the fact that climate change affects all nations.</p>
 
-<p>How would nations play? Firstly, investment is good for everyone. If everyone pledges &euro;1.00, the pot would receive &euro;100 which would double to &euro;200, divided evenly would leave everyone with &euro;2.00. But what would be the <em>return on investment</em> for an individual nation? Compare not investing with investing &euro;1.00. Irrespective of what others do, the pot receives an additional &euro;1.00, which doubles to &euro;2.00, and results in an additional payout of &euro;0.02. That's a <b class="neg">-98%</b> return on investment. You lose almost all your money.</p>
+<p>How would nations play? Firstly, investment is good for everyone. If everyone commits &euro;1.00, the pot would receive &euro;100 which would double to &euro;200, divided evenly would leave everyone with &euro;2.00. But what would be the <em>return on investment</em> for an individual nation? Compare not investing with investing &euro;1.00. Irrespective of what others do, the pot receives an additional &euro;1.00, which doubles to &euro;2.00, and results in an additional payout of &euro;0.02. That's a <b class="neg">-98%</b> return on investment. You lose almost all your money.</p>
 
-<p>Realising this dismal return on investment, a nation might defect. Then the pot would receive only &euro;99, which would double to &euro;198, and the payout would be &euro;1.98, almost as good as when all players pledged. But the defecting player keeps its initial &euro;1.00 as well as the &euro;1.98 payout, and ends up with &euro;2.98.</p>
+<p>Realising this dismal return on investment, a nation might defect. Then the pot would receive only &euro;99, which would double to &euro;198, and the payout would be &euro;1.98, almost as good as when all players committed. But the defecting player keeps its initial &euro;1.00 as well as the &euro;1.98 payout, and ends up with &euro;2.98.</p>
 
 <p>This is not a matter of resentment. Every other player faces the same arithmetic: whatever the others do, each euro given costs its giver 98 cents. Even the most generous player loses by giving. One by one, the players withdraw, until no one contributes, nothing is invested and nothing is returned. Free-riding has killed cooperation, even though cooperation was good for everyone.</p></div></div></div></section>
 <section class="section" id="a-fixed-budget" aria-labelledby="a-fixed-budget-h"><div class="container"><div class="rail"><h2 class="rail-h" id="a-fixed-budget-h">A fixed budget</h2></div><div class="main-col"><div class="essay"><p>An obvious response to the unravelling is to agree first on a goal for the group as a whole: a fixed sum that the pot must reach, much as a carbon budget fixes the total that may be emitted. The goal is shared, but the cost of reaching it is not. Someone must still decide who pays what.</p>
@@ -399,14 +122,14 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
 </div><div class="cg" id="cg2" data-g="2">
   <div class="cg-left">
     <ol class="rules">
-<li>Players pledge an amount of their choice. Only the amount
-<em>common to all pledges</em>, the common level, is invested in the
+<li>Players commit an amount of their choice. Only the amount
+<em>common to all commitments</em>, the common level, is invested in the
 pot; the rest is returned. The common level is therefore the lowest
-pledge.</li>
+commitment.</li>
 <li>The pot doubles.</li>
 <li>The pot is divided evenly between all players.</li>
 </ol>
-    <div class="ctl"><label for="cg2-you">You pledge</label><output id="cg2-yv" for="cg2-you"></output>
+    <div class="ctl"><label for="cg2-you">You commit</label><output id="cg2-yv" for="cg2-you"></output>
       <input type="range" id="cg2-you" min="0" max="1" step="0.01"></div>
     <div class="nums" id="cg2-nums" aria-live="polite"></div>
     <div class="cg-round">
@@ -418,23 +141,23 @@ pledge.</li>
     </div>
   </div>
   <div class="cg-right">
-    <div><div class="ch-t">Your money at the end</div><div class="ch-s">What you end with for each pledge you could make, given the others' pledges.<b class="g1">The line falls. Your pledge never pays; only the others' pledges lift you above €1.</b><b class="g2">The line rises until your pledge reaches the lowest of the others' pledges, then it is flat. You never end below €1.</b></div><div class="chart" id="cg2-curve"></div></div>
-    <div><div class="ch-t">Who pledges what</div><div class="ch-s">One bar per player, sorted from lowest to highest pledge.</div><div class="chart" id="cg2-bars"></div></div>
+    <div><div class="ch-t">Your money at the end</div><div class="ch-s">What you end with for each amount you could commit, given the others' commitments.<b class="g1">The line falls. Your commitment never pays; only the others' commitments lift you above €1.</b><b class="g2">The line rises until your commitment reaches the lowest of the others' commitments, then it is flat. You never end below €1.</b></div><div class="chart" id="cg2-curve"></div></div>
+    <div><div class="ch-t">Who commits what</div><div class="ch-s">One bar per player, sorted from lowest to highest commitment.</div><div class="chart" id="cg2-bars"></div></div>
   </div>
 </div><div class="essay">
 
-<p>Now there is no reason not to pledge everything. You never pay more than anyone else: if someone pledges less than you, you are charged only what they are charged. And the player with the lowest pledge gains by raising it, because every other player's contribution rises with it. It is in everyone's interest to pledge more, a virtuous cycle sets in, and everyone ends up with &euro;2.00.</p></div></div></div></section>
-<section class="section" id="conclusions-and-discussion" aria-labelledby="conclusions-and-discussion-h"><div class="container"><div class="rail"><h2 class="rail-h" id="conclusions-and-discussion-h">Conclusions and discussion</h2></div><div class="main-col"><div class="essay"><p>The two games have the same players, the same pot and the same doubling. Only the rule linking the pledges differs, and it reverses the outcome. With independent pledges, every euro given costs its giver 98 cents, whatever the others do, so pledges fall to nothing. With a common commitment, a higher pledge never costs you anything, and if yours is the pledge holding the common level down, raising it gains you money. There is no reason not to pledge the full amount, and everyone ends with &euro;2.00.</p>
+<p>Now there is no reason not to commit everything. You never pay more than anyone else: if someone commits less than you, you are charged only what they are charged. And the player with the lowest commitment gains by raising it, because every other player's contribution rises with it. It is in everyone's interest to commit more, a virtuous cycle sets in, and everyone ends up with &euro;2.00.</p></div></div></div></section>
+<section class="section" id="conclusions-and-discussion" aria-labelledby="conclusions-and-discussion-h"><div class="container"><div class="rail"><h2 class="rail-h" id="conclusions-and-discussion-h">Conclusions and discussion</h2></div><div class="main-col"><div class="essay"><p>The two games have the same players, the same pot and the same doubling. Only the rule linking the commitments differs, and it reverses the outcome. With independent commitments, every euro given costs its giver 98 cents, whatever the others do, so commitments fall to nothing. With a common commitment, a higher commitment never costs you anything, and if yours is the one holding the common level down, raising it gains you money. There is no reason not to commit the full amount, and everyone ends with &euro;2.00.</p>
 
-<p>The reason is that a common commitment changes what a pledge buys. An independent pledge buys only the giver's own small share of the benefit: two cents in the euro. A pledge under a common commitment buys everyone else's pledges as well. This is the principle behind Themis: each nation commits to the same price as every other member, on condition that they do the same.</p>
+<p>The reason is that a common commitment changes what committing buys. An independent commitment buys only the giver's own small share of the benefit: two cents in the euro. A common commitment buys everyone else's commitments as well. This is the principle behind Themis: each nation commits to the same price as every other member, on condition that they do the same.</p>
 
 <p>The game simplifies in three ways that matter.</p>
 
-<p>First, the lowest pledge sets the common level, so a single player who pledges nothing stops the game for everyone. No real agreement can give one nation that power. A coalition must be able to go ahead without those who decline, and set its level from what its members will accept. In Themis, the <a href="/elicitation/simulator">elicitation process</a> does this: each nation states the terms on which it will join, and a clearing process, published in advance, determines the coalition and its price from those terms. Stating one's terms honestly remains the sensible course, though no longer quite as exactly as in the game.</p>
+<p>First, the lowest commitment sets the common level, so a single player who commits nothing stops the game for everyone. No real agreement can give one nation that power. A coalition must be able to go ahead without those who decline, and set its level from what its members will accept. In Themis, the <a href="/elicitation/simulator">elicitation process</a> does this: each nation states the terms on which it will join, and a clearing process, published in advance, determines the coalition and its price from those terms. Stating one's terms honestly remains the sensible course, though no longer quite as exactly as in the game.</p>
 
 <p>Second, once a coalition can go ahead without some players, those outside still enjoy the climate benefit, just as every player in the game shares the pot. Something must make staying out costly. In Themis, that is the role of <a href="/sanctions">sanctions</a> on non-members.</p>
 
-<p>Third, the players in the game are identical, so a common pledge is obviously fair. Nations are not. The common commitment survives this. In Themis, part of the price is transferred from nations emitting more than the world average per person to those emitting less, so the same commitment has consequences that reflect each nation's circumstances.</p>
+<p>Third, the players in the game are identical, so committing the same amount is obviously fair. Nations are not. The common commitment survives this. In Themis, part of the price is transferred from nations emitting more than the world average per person to those emitting less, so the same commitment has consequences that reflect each nation's circumstances.</p>
 
 <p>None of this changes the central lesson. The difference between the two games lies not in the generosity of the players, but in the rule.</p></div></div></div></section>
 </main>
@@ -524,7 +247,7 @@ pledge.</li>
 (function () {
 'use strict';
 const N = 100, E = 1, YMAX = 2;                       // 100 players, €1 each; the money chart runs from €0 to €2
-const START = {1: .5, 2: .3};                          // your pledge at the start of each game
+const START = {1: .5, 2: .3};                          // your commitment at the start of each game
 const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
 const fmt = (v, d = 2) => v.toLocaleString('en-GB', {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -537,7 +260,7 @@ function game(g){
   const el = $('cg' + g), slider = $(`cg${g}-you`), next = $(`cg${g}-next`);
   const st = {round: 1, seed: 11 + 7 * g, you: START[g], others: [], busy: false};
 
-  // at the start the other 99 pledge at random: about a quarter of their euro in the independent game;
+  // at the start the other 99 commit at random: about a quarter of their euro in the independent game;
   // about half in the common game, and never nothing, so the common level starts above zero
   const randomOthers = () => { const r = rng(st.seed);
     return Array.from({length: N - 1}, () => g === 1 ? clamp(.25 + .10 * gauss(r)) : Math.max(.08, clamp(.5 + .12 * gauss(r)))); };
@@ -545,10 +268,10 @@ function game(g){
   function reacted(){
     const r = rng(st.seed + 1000 * st.round);
     if (g === 1) return st.others.map(() => clamp(Math.abs(gauss(r)) * .012));          // giving costs its giver 98 cents: (almost) nothing
-    if (st.you >= E - 1e-9) return st.others.map(() => E);                               // you pledge everything: so does everyone
+    if (st.you >= E - 1e-9) return st.others.map(() => E);                               // you commit everything: so does everyone
     return st.others.map(() => clamp(st.you + .02 + Math.abs(gauss(r)) * .16));         // everyone above you, with a wide spread: yours is the lowest again
   }
-  // your money at the end, for a pledge x against the others' pledges
+  // your money at the end, for a commitment x against the others' commitments
   const sumO = () => st.others.reduce((a, b) => a + b, 0), minO = () => Math.min(...st.others);
   const money = (x, S, m) => g === 1 ? E - x + 2 * (x + S) / N : E + Math.min(x, m);
 
@@ -556,7 +279,7 @@ function game(g){
     const W = box.clientWidth, H = 200, m = {l: 44, r: 12, t: 12, b: 34};
     const S = sumO(), mn = minO(), X = v => m.l + (W - m.l - m.r) * v / E, Y = v => m.t + (H - m.t - m.b) * (1 - Math.min(v, YMAX) / YMAX);
     const xs = Array.from({length: 101}, (_, i) => i / 100), x = st.you, you = money(x, S, mn);
-    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your money at the end for every pledge: ${eur(money(0, S, mn))} if you pledge nothing, ${eur(money(1, S, mn))} if you pledge €1.00">`;
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your money at the end for every commitment: ${eur(money(0, S, mn))} if you commit nothing, ${eur(money(1, S, mn))} if you commit €1.00">`;
     [0, .5, 1, 1.5, 2].forEach(v => { s += `<line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${m.l - 7}" y="${Y(v) + 4}" text-anchor="end">${eur(v)}</text>`; });
     [0, .2, .4, .6, .8, 1].forEach(v => { s += `<text class="ax" x="${X(v)}" y="${H - m.b + 17}" text-anchor="${v === 1 ? 'end' : v === 0 ? 'start' : 'middle'}">${eur(v)}</text>`; });
     s += `<line class="endow" x1="${m.l}" x2="${W - m.r}" y1="${Y(E)}" y2="${Y(E)}"/><text class="lab" x="${W - m.r - 4}" y="${Y(E) - 6}" text-anchor="end">€1 you started with</text>`;
@@ -564,14 +287,14 @@ function game(g){
     s += `<line class="youl" x1="${X(x)}" x2="${X(x)}" y1="${m.t}" y2="${H - m.b}"/><circle class="you" cx="${X(x)}" cy="${Y(you)}" r="6"/>`;
     const right = x > .7;
     s += `<text class="labc" x="${X(x) + (right ? -9 : 9)}" y="${m.t + 12}" text-anchor="${right ? 'end' : 'start'}">You</text>`;
-    s += `<text class="ax" x="${W - m.r}" y="${H - 1}" text-anchor="end">Your pledge →</text></svg>`;
+    s += `<text class="ax" x="${W - m.r}" y="${H - 1}" text-anchor="end">Your commitment →</text></svg>`;
     box.innerHTML = s;
   }
   function bars(box){
     const W = box.clientWidth, H = 150, m = {l: 44, r: 12, t: 14, b: 8};
     const all = [st.you, ...st.others], idx = all.map((_, i) => i).sort((a, b) => all[a] - all[b] || a - b);
     const bw = (W - m.l - m.r) / N, Y = v => m.t + (H - m.t - m.b) * (1 - v / E);
-    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="All 100 pledges from lowest to highest; yours is number ${idx.indexOf(0) + 1}">`;
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="All 100 commitments from lowest to highest; yours is number ${idx.indexOf(0) + 1}">`;
     [0, .5, 1].forEach(v => { s += `<line class="gl" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${m.l - 7}" y="${Y(v) + 4}" text-anchor="end">${eur(v)}</text>`; });
     s += idx.map((i, k) => `<rect class="bar${i === 0 ? ' me' : ''}" x="${(m.l + k * bw + bw * .12).toFixed(2)}" y="${Y(all[i]).toFixed(2)}" width="${(bw * .76).toFixed(2)}" height="${Math.max(Y(0) - Y(all[i]), .5).toFixed(2)}"/>`).join('');
     if (g === 2){
@@ -589,15 +312,15 @@ function game(g){
     $(`cg${g}-nums`).innerHTML = num('Your money', eur(you), dl(you - E), cls(you)) + num('Average player', eur(avg), dl(avg - E), cls(avg))
       + num('In the pot', eur(pot), g === 1 ? 'before doubling' : `${eur(L)} from each`);
     const allIn = g === 2 && x >= E - 1e-9 && mn >= E - 1e-9;
-    $(`cg${g}-st`).innerHTML = st.round === 1 ? 'The other 99 players pledge at random. Set your pledge, then let them respond to the outcome.'
-      : g === 1 ? 'The others saw that pledging costs them money and now pledge almost nothing. Choose your pledge again.'
-      : allIn ? '<b>Everyone pledges €1.00 and ends with €2.00.</b>'
-      : 'The others now pledge just above you, so yours sets the common level. Raise it and let them respond again.';
+    $(`cg${g}-st`).innerHTML = st.round === 1 ? 'The other 99 players commit at random. Set your commitment, then let them respond to the outcome.'
+      : g === 1 ? 'The others saw that committing costs them money and now commit almost nothing. Choose your commitment again.'
+      : allIn ? '<b>Everyone commits €1.00 and ends with €2.00.</b>'
+      : 'The others now commit just above you, so yours sets the common level. Raise it and let them respond again.';
     next.hidden = g === 1 && st.round > 1;                // the independent game: they respond once
     next.disabled = st.busy || allIn;
     curve($(`cg${g}-curve`)); bars($(`cg${g}-bars`));
   }
-  function go(to){                                       // move the others to their new pledges, briefly animated
+  function go(to){                                       // move the others to their new commitments, briefly animated
     const from = st.others.slice();
     if (REDUCED){ st.others = to; render(); return; }
     st.busy = true; const t0 = performance.now(), T = 650;
