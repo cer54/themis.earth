@@ -232,7 +232,7 @@ b,strong{font-weight:500}
 @media (max-width:1080px){
   .site-nav{flex:1 0 100%;flex-direction:column;gap:0;margin:0 0 8px}
   .site-nav a{min-height:48px;border-bottom:1px solid var(--hair);font-size:var(--fs-m)}
-  .site-nav a.on{border-bottom-color:var(--hair);box-shadow:inset 3px 0 0 var(--ink);padding-left:12px}
+  .site-nav a.on{border-bottom-color:var(--hair)}
   .nav-group{display:block}
   .nav-btn{font-family:var(--mono);font-size:var(--fs-xs);font-weight:400;color:var(--muted);border:0;padding:16px 0 2px}
   .site-nav .nav-group .nav-btn,.site-nav .nav-group[open] .nav-btn{color:var(--muted)}
@@ -247,12 +247,18 @@ b,strong{font-weight:500}
   .ni-ic,.ni-ck{display:none}
   .ni-t{font-size:var(--fs-m)}
   .site-nav .nav-drop a.ni:hover,.site-nav .nav-drop a.ni.on{background:none}
-  .site-nav .nav-drop a.ni.on{padding-left:12px;box-shadow:inset 3px 0 0 var(--ink)}
+  .site-nav .nav-drop a.ni.on{box-shadow:none}
   .nav-group.on .nav-btn{text-decoration:none}
   .site-nav .nav-drop li+li a.ni{margin-left:0;padding-left:20px}
-  .site-nav .nav-drop li+li a.ni.on{padding-left:32px}
   .site-nav #nav-about .nav-drop li+li a.ni{padding-left:0}
-  .site-nav #nav-about .nav-drop li+li a.ni.on{padding-left:12px}
+  /* the current page: a bar 12 px left of its title, as on desktop, so the title itself does not move */
+  .site-nav a{position:relative}
+  .site-nav a.on::before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:3px;background:var(--ink)}
+  .site-nav .nav-drop li+li a.ni.on::before{left:8px}
+  .site-nav #nav-about .nav-drop li+li a.ni.on::before{left:-12px}
+  /* rules only between top-level pages: none between an overview and its subpages, one under each group; the About pages are all top level */
+  .site-nav .nav-drop a.ni{border-bottom:0}
+  .site-nav .nav-drop li:last-child a.ni,.site-nav #nav-about .nav-drop a.ni{border-bottom:1px solid var(--hair)}
   .site-head .container{flex-wrap:wrap}
   .site-head.js-menu .menu-btn{display:flex}
   .site-head.js-menu .site-nav{display:none}
