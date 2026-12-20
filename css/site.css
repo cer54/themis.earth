@@ -269,6 +269,10 @@ b,strong{font-weight:500}
   .site-nav .nav-group .nav-btn,.site-nav .nav-group[open] .nav-btn{color:var(--muted)}
   .site-nav.js-nav .nav-btn{pointer-events:none}
   .site-nav.js-nav .chev{display:none}
+  /* with script every group is open, and its overview page (first item, not indented) already names it: the group
+     labels would only repeat that word, so they go; a little space marks where each group starts */
+  .site-nav.js-nav .nav-btn{display:none}
+  .site-nav.js-nav .nav-group+.nav-group{margin-top:18px}
   .nav-drop{position:static;width:auto;min-width:0;padding:0;box-shadow:none}
   .site-nav .nav-drop a.ni{display:flex;align-items:center;min-height:48px;padding:0;border-bottom:1px solid var(--hair)}
   .ni-ic,.ni-ck{display:none}
