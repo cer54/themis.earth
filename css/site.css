@@ -225,7 +225,8 @@ b,strong{font-weight:500}
 .nav-btn{display:flex;align-items:center;gap:8px;font:500 var(--fs-s)/1 var(--sans);color:var(--ink2);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;list-style:none;user-select:none}
 .nav-btn::-webkit-details-marker{display:none}
 .nav-btn:hover,.nav-btn:active,.nav-group[open] .nav-btn{color:var(--ink)}
-.nav-group.on .nav-btn{color:var(--ink);border-bottom-color:var(--ink)}
+/* the menu holding the current page: its label is underlined right under the word, not at the header's bottom edge */
+.nav-group.on .nav-btn{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 .chev{flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .nav-group[open] .chev{transform:rotate(180deg)}
 /* the panel floats 8 px below the stripe rule: square corners like every box on the site, lifted by a hairline ring and a
@@ -233,14 +234,20 @@ b,strong{font-weight:500}
    the current page. The icon tile's left edge sits on the label's left edge. */
 .nav-drop{list-style:none;position:absolute;top:calc(100% + 12px);left:-16px;z-index:21;width:max-content;min-width:240px;padding:8px;background:var(--paper);
   box-shadow:0 0 0 1px var(--rule),0 2px 6px color-mix(in srgb,var(--ink) 6%,transparent),0 12px 32px color-mix(in srgb,var(--ink) 10%,transparent)}
-.nav-group:last-of-type .nav-drop{left:auto;right:-16px}
+.nav-group:nth-last-of-type(-n+2) .nav-drop{left:auto;right:-16px}   /* the last two menus open leftwards, so their panels stay inside the window */
 .site-nav .nav-drop a.ni{display:grid;grid-template-columns:32px minmax(0,1fr) 16px;align-items:center;gap:12px;padding:8px;border:0;color:var(--ink2);white-space:normal}
 .ni-ic{display:grid;place-items:center;width:32px;height:32px;background:var(--paper-2);color:var(--ink2)}
 .ni-ic svg,.ni-ck{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ni-t{font:500 var(--fs-s)/1.3 var(--sans);color:var(--ink)}
 .ni-ck{color:var(--ink)}
-.site-nav .nav-drop a.ni:hover,.site-nav .nav-drop a.ni.on{background:var(--paper-2)}
-.site-nav .nav-drop a.ni:hover .ni-ic,.site-nav .nav-drop a.ni.on .ni-ic{background:var(--paper);color:var(--ink)}
+/* hover and current page look different: hover = pale fill; current page = ink bar on the left and the check, no fill */
+.site-nav .nav-drop a.ni:hover{background:var(--paper-2)}
+.site-nav .nav-drop a.ni:hover .ni-ic{background:var(--paper);color:var(--ink)}
+.site-nav .nav-drop a.ni.on{box-shadow:inset 3px 0 0 var(--ink)}
+/* the first entry is the topic's overview page; the entries below it are its subtopics, indented */
+.site-nav .nav-drop li+li a.ni{margin-left:20px}
+/* About is a menu of equals (about, collective, next steps), not overview and subtopics: no indent */
+.site-nav #nav-about .nav-drop li+li a.ni{margin-left:0}
 .site-nav .nav-drop a.ni:active{background:var(--fill)}
 .site-nav .nav-drop a.ni:focus-visible{outline-offset:-2px}
 
@@ -268,6 +275,11 @@ b,strong{font-weight:500}
   .ni-t{font-size:var(--fs-m)}
   .site-nav .nav-drop a.ni:hover,.site-nav .nav-drop a.ni.on{background:none}
   .site-nav .nav-drop a.ni.on{padding-left:12px;box-shadow:inset 3px 0 0 var(--ink)}
+  .nav-group.on .nav-btn{text-decoration:none}
+  .site-nav .nav-drop li+li a.ni{margin-left:0;padding-left:20px}
+  .site-nav .nav-drop li+li a.ni.on{padding-left:32px}
+  .site-nav #nav-about .nav-drop li+li a.ni{padding-left:0}
+  .site-nav #nav-about .nav-drop li+li a.ni.on{padding-left:12px}
   .site-head .container{flex-wrap:wrap}
   .site-head.js-menu .menu-btn{display:flex}
   .site-head.js-menu .site-nav{display:none}
@@ -393,6 +405,17 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
 .switch[aria-checked="true"] .track{background:var(--ink)}
 #price-chart .need rect{fill:var(--ink)} #price-chart .need line{stroke:var(--ink)} #price-chart .need text{fill:var(--ink)}
 .legend i.need{background:var(--fill2);border-color:var(--ink)}
+
+/* previous / next page, in menu order, at the end of each page in the three topic menus; the label is an interface
+   cue (Plex), the page title is read (Newsreader); a missing link keeps its side empty */
+.pager{padding-block:14px 18px}
+.pager .container{display:grid;grid-template-columns:1fr 1fr;gap:6px var(--gap)}
+.pager a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;text-decoration:none;color:var(--ink)}
+.pager-next{grid-column:2;justify-content:flex-end}
+.pager-dir{font-family:var(--mono);font-size:var(--fs-xs);color:var(--muted)}
+.pager-t{font-family:var(--serif);font-size:var(--fs-m);font-weight:500;line-height:1.4}
+.pager a:hover .pager-t,.pager a:focus-visible .pager-t{color:var(--accent);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+@media (max-width:600px){.pager .container{grid-template-columns:minmax(0,1fr)} .pager-next{grid-column:1}}
 
 /* footer: deep ink under a stripe rule */
 .site-foot{background:var(--ink);color:var(--on-ink-muted);font-size:var(--fs-s);line-height:1.6}
