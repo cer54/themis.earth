@@ -81,7 +81,7 @@
 @font-face {
   font-family: 'Newsreader';
   font-style: italic;
-  font-weight: 400;
+  font-weight: 400 700;
   font-display: swap;
   src: url(fonts/newsreader-italic-latin-ext.woff2) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -90,34 +90,18 @@
 @font-face {
   font-family: 'Newsreader';
   font-style: italic;
-  font-weight: 400;
+  font-weight: 400 700;
   font-display: swap;
   src: url(fonts/newsreader-italic-latin.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* Newsreader, italic, latin-ext */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/newsreader-italic-latin-ext.woff2) format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
 /* Newsreader, italic, latin */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: italic;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/newsreader-italic-latin.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 /* Newsreader, normal, latin-ext */
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 700;
   font-display: swap;
   src: url(fonts/newsreader-latin-ext.woff2) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -126,39 +110,13 @@
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 700;
   font-display: swap;
   src: url(fonts/newsreader-latin.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* Newsreader, normal, latin-ext */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/newsreader-latin-ext.woff2) format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
 /* Newsreader, normal, latin */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/newsreader-latin.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* Newsreader, normal, latin */
-@font-face {
-  font-family: 'Newsreader';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/newsreader-latin.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 /* Hallmark · component: nav dropdown · genre: editorial · theme: Stripes (project tokens, brain/28_website_design.md) · states: 8 · contrast: pass · v2.0.0 */
 /* critique: the group label looks and sits exactly like the old links; the dropdown is a plain white panel with one defined edge under the stripe rule. */
 /* waive 67: .logo b is the THEMIS wordmark, the one all-caps text the design system allows (28 § 5), not a label. waive 7b: --paper is white by design (28 § 7). */
@@ -200,8 +158,8 @@ a:hover{color:var(--accent-dk)}
 main a:not([href]){cursor:pointer}
 .more a:not([href]){text-decoration:underline}
 b,strong{font-weight:500}
-/* bold words in running serif text only: 600, since 500 is barely visible beside 400; headings, labels and buttons stay at 500 */
-.essay :is(b,strong),.lede :is(b,strong),.hero .lead :is(b,strong){font-weight:600}
+/* in Newsreader reading text bold is heavier, to stand out from the light running text (Plex has no 600, so it stays 500) */
+.essay :is(b,strong):not(.logo *),.lead :is(b,strong){font-weight:600}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .container{max-width:var(--maxw);margin:0 auto;padding-left:max(clamp(16px,4vw,44px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,44px),env(safe-area-inset-right,0px))}
 .container.wide{max-width:1720px}
@@ -233,12 +191,11 @@ b,strong{font-weight:500}
 .site-nav a:hover{color:var(--ink)}
 .site-nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
 .nav-group{position:relative;display:flex;align-self:stretch}
-.nav-btn{position:relative;display:flex;align-items:center;gap:8px;font:500 var(--fs-s)/1 var(--sans);color:var(--ink2);cursor:pointer;white-space:nowrap;list-style:none;user-select:none}
+.nav-btn{display:flex;align-items:center;gap:8px;font:500 var(--fs-s)/1 var(--sans);color:var(--ink2);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;list-style:none;user-select:none}
 .nav-btn::-webkit-details-marker{display:none}
 .nav-btn:hover,.nav-btn:active,.nav-group[open] .nav-btn{color:var(--ink)}
-.nav-group.on .nav-btn{color:var(--ink)}
-/* current group: a bar 6 px below the label, clear of the stripe rule */
-.nav-group.on .nav-btn::after{content:"";position:absolute;left:0;right:0;top:calc(50% + .5em + 6px);height:2px;background:var(--ink)}
+/* the menu holding the current page: its label is underlined right under the word, not at the header's bottom edge */
+.nav-group.on .nav-btn{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
 .chev{flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .nav-group[open] .chev{transform:rotate(180deg)}
 /* the panel floats 8 px below the stripe rule: square corners like every box on the site, lifted by a hairline ring and a
@@ -246,17 +203,20 @@ b,strong{font-weight:500}
    the current page. The icon tile's left edge sits on the label's left edge. */
 .nav-drop{list-style:none;position:absolute;top:calc(100% + 12px);left:-16px;z-index:21;width:max-content;min-width:240px;padding:8px;background:var(--paper);
   box-shadow:0 0 0 1px var(--rule),0 2px 6px color-mix(in srgb,var(--ink) 6%,transparent),0 12px 32px color-mix(in srgb,var(--ink) 10%,transparent)}
-.nav-group:last-of-type .nav-drop{left:auto;right:-16px}
+.nav-group:nth-last-of-type(-n+2) .nav-drop{left:auto;right:-16px}   /* the last two menus open leftwards, so their panels stay inside the window */
 .site-nav .nav-drop a.ni{display:grid;grid-template-columns:32px minmax(0,1fr) 16px;align-items:center;gap:12px;padding:8px;border:0;color:var(--ink2);white-space:normal}
 .ni-ic{display:grid;place-items:center;width:32px;height:32px;background:var(--paper-2);color:var(--ink2)}
 .ni-ic svg,.ni-ck{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ni-t{font:500 var(--fs-s)/1.3 var(--sans);color:var(--ink)}
 .ni-ck{color:var(--ink)}
-/* current page: an ink bar at the left edge and the check, no fill; the pale fill means hover only */
-.site-nav .nav-drop a.ni.on{box-shadow:inset 3px 0 0 var(--ink)}
-.site-nav .nav-drop a.ni.on .ni-ic{color:var(--ink)}
+/* hover and current page look different: hover = pale fill; current page = ink bar on the left and the check, no fill */
 .site-nav .nav-drop a.ni:hover{background:var(--paper-2)}
 .site-nav .nav-drop a.ni:hover .ni-ic{background:var(--paper);color:var(--ink)}
+.site-nav .nav-drop a.ni.on{box-shadow:inset 3px 0 0 var(--ink)}
+/* the first entry is the topic's overview page; the entries below it are its subtopics, indented */
+.site-nav .nav-drop li+li a.ni{margin-left:20px}
+/* About is a menu of equals (about, collective, next steps), not overview and subtopics: no indent */
+.site-nav #nav-about .nav-drop li+li a.ni{margin-left:0}
 .site-nav .nav-drop a.ni:active{background:var(--fill)}
 .site-nav .nav-drop a.ni:focus-visible{outline-offset:-2px}
 
@@ -272,18 +232,33 @@ b,strong{font-weight:500}
 @media (max-width:1080px){
   .site-nav{flex:1 0 100%;flex-direction:column;gap:0;margin:0 0 8px}
   .site-nav a{min-height:48px;border-bottom:1px solid var(--hair);font-size:var(--fs-m)}
-  .site-nav a.on{border-bottom-color:var(--hair);box-shadow:inset 3px 0 0 var(--ink);padding-left:12px}
+  .site-nav a.on{border-bottom-color:var(--hair)}
   .nav-group{display:block}
-  /* group titles in the sans at 500, their pages at 400 and indented 16 px below them (2026-12-20) */
-  .nav-btn{font-size:var(--fs-m);color:var(--ink);padding:20px 0 4px}
-  .nav-group.on .nav-btn::after{display:none}
+  .nav-btn{font-family:var(--mono);font-size:var(--fs-xs);font-weight:400;color:var(--muted);border:0;padding:16px 0 2px}
+  .site-nav .nav-group .nav-btn,.site-nav .nav-group[open] .nav-btn{color:var(--muted)}
   .site-nav.js-nav .nav-btn{pointer-events:none}
   .site-nav.js-nav .chev{display:none}
+  /* with script every group is open, and its overview page (first item, not indented) already names it: the group
+     labels would only repeat that word, so they go; a little space marks where each group starts */
+  .site-nav.js-nav .nav-btn{display:none}
+  .site-nav.js-nav .nav-group+.nav-group{margin-top:18px}
   .nav-drop{position:static;width:auto;min-width:0;padding:0;box-shadow:none}
-  .site-nav .nav-drop a.ni{display:flex;align-items:center;min-height:48px;padding:0 0 0 16px;border-bottom:1px solid var(--hair)}
+  .site-nav .nav-drop a.ni{display:flex;align-items:center;min-height:48px;padding:0;border-bottom:1px solid var(--hair)}
   .ni-ic,.ni-ck{display:none}
-  .ni-t{font-size:var(--fs-m);font-weight:400}
-  .site-nav .nav-drop a.ni:hover{background:none}
+  .ni-t{font-size:var(--fs-m)}
+  .site-nav .nav-drop a.ni:hover,.site-nav .nav-drop a.ni.on{background:none}
+  .site-nav .nav-drop a.ni.on{box-shadow:none}
+  .nav-group.on .nav-btn{text-decoration:none}
+  .site-nav .nav-drop li+li a.ni{margin-left:0;padding-left:20px}
+  .site-nav #nav-about .nav-drop li+li a.ni{padding-left:0}
+  /* the current page: a bar 12 px left of its title, as on desktop, so the title itself does not move */
+  .site-nav a{position:relative}
+  .site-nav a.on::before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:3px;background:var(--ink)}
+  .site-nav .nav-drop li+li a.ni.on::before{left:8px}
+  .site-nav #nav-about .nav-drop li+li a.ni.on::before{left:-12px}
+  /* a rule marks the end of a menu (as the desktop's four dropdowns), so none between the entries of one group */
+  .site-nav .nav-drop a.ni{border-bottom:0}
+  .site-nav .nav-drop li:last-child a.ni{border-bottom:1px solid var(--hair)}
   .site-head .container{flex-wrap:wrap}
   .site-head.js-menu .menu-btn{display:flex}
   .site-head.js-menu .site-nav{display:none}
@@ -410,14 +385,16 @@ svg.g .lg{fill:var(--r-price)} svg.g .lc{fill:var(--r-transfer)} svg.g .lp{fill:
 #price-chart .need rect{fill:var(--ink)} #price-chart .need line{stroke:var(--ink)} #price-chart .need text{fill:var(--ink)}
 .legend i.need{background:var(--fill2);border-color:var(--ink)}
 
-/* previous / next page, in menu order, between the page and the footer */
-.pager{background:var(--paper);border-top:1px solid var(--rule)}
-.pager .container{display:flex;justify-content:space-between;gap:24px;padding-block:24px}
-.pager a{display:grid;gap:6px;align-content:start;font-family:var(--sans);color:var(--ink);text-decoration:none}
-.pager .pg-next{margin-left:auto;text-align:right;justify-items:end}
-.pg-l{display:flex;align-items:center;gap:8px;font-size:var(--fs-s);line-height:1.3;color:var(--muted)}
-.pg-t{font-size:var(--fs-m);font-weight:500;line-height:1.3}
-.pager a:hover .pg-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+/* previous / next page, in menu order, at the end of each page in the three topic menus; the label is an interface
+   cue (Plex), the page title is read (Newsreader); a missing link keeps its side empty */
+.pager{padding-block:14px 18px}
+.pager .container{display:grid;grid-template-columns:1fr 1fr;gap:6px var(--gap)}
+.pager a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;text-decoration:none;color:var(--ink)}
+.pager-next{grid-column:2;justify-content:flex-end}
+.pager-dir{font-family:var(--mono);font-size:var(--fs-xs);color:var(--muted)}
+.pager-t{font-family:var(--serif);font-size:var(--fs-m);font-weight:500;line-height:1.4}
+.pager a:hover .pager-t,.pager a:focus-visible .pager-t{color:var(--accent);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+@media (max-width:600px){.pager .container{grid-template-columns:minmax(0,1fr)} .pager-next{grid-column:1}}
 
 /* footer: deep ink under a stripe rule */
 .site-foot{background:var(--ink);color:var(--on-ink-muted);font-size:var(--fs-s);line-height:1.6}
