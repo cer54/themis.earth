@@ -26,7 +26,6 @@
 /* Carl's running text (2026-12-08, from his proposition.html draft) in the text pages' layout: heading in the rail, text in the
    reading column (.essay, 66ch); the run block and the two texts in the result use the same two columns */
 .essay ul{margin-top:18px}
-.essay strong{font-weight:500}
 .eg-run,.eg-read,.eg-try{grid-template-columns:clamp(190px,19vw,260px) minmax(0,1fr);column-gap:var(--gap)}
 .eg-read,.eg-try{display:grid;row-gap:12px;align-items:start}
 .eg-read h4,.eg-try h4{margin:0;padding-top:4px}
@@ -289,7 +288,7 @@
 
 <section class="section" id="pick" aria-labelledby="country-h"><div class="container">
   <div class="rail"><h2 class="rail-h" id="country-h">Pick a country</h2></div>
-  <div class="main-col"><div class="essay"><p>Choose the nation whose seat you will take. The eight on offer were picked to show a range of outcomes. Every other nation takes part through one of 12 world regions, which follow the regions of Nordhaus's RICE model<sup class="cite"><a href="#ref-1" id="cite-1" aria-label="Source 1">1</a></sup>, the regional version of his widely used DICE model<sup class="cite"><a href="#ref-2" id="cite-2" aria-label="Source 2">2</a></sup> of the economics of climate change. Each region bids as one. In reality, every nation would bid on its own.</p></div></div>
+  <div class="main-col"><div class="essay"><p>Choose the nation whose seat you will take. The eight on offer were picked to show a range of outcomes. Every other nation takes part through one of 12 world regions, which follow the regions of Nordhaus’s RICE model<sup class="cite"><a href="#ref-1" id="cite-1" aria-label="Source 1">1</a></sup>, the regional version of his widely used DICE model<sup class="cite"><a href="#ref-2" id="cite-2" aria-label="Source 2">2</a></sup> of the economics of climate change. Each region bids as one. In reality, every nation would bid on its own.</p></div></div>
   <div class="full">
     <div class="eg-panel">
       <div class="eg-part"><div class="eg-chips" id="chips" role="group" aria-label="Country"></div></div>
@@ -306,7 +305,7 @@
   <div class="rail"><h2 class="rail-h" id="statement-h">Draw where your country would join</h2></div>
   <div class="main-col">
     <div class="essay">
-      <p>A nation's willingness to join depends on two things: what it is asked to pay, and how many others join. A larger coalition reduces the damage from climate change more, and puts less of a burden on its members' ability to compete. So a nation may accept higher prices if more of the world joins.</p>
+      <p>A nation’s willingness to join depends on two things: what it is asked to pay, and how many others join. A larger coalition reduces the damage from climate change more, and puts less of a burden on its members’ ability to compete. So a nation may accept higher prices if more of the world joins.</p>
       <p>Your bid is a line, which shifts as coverage, the share of world emissions that joins, changes. To specify it, you draw the line at two levels of coverage, and the simulator takes the relationship to be a straight line through them, at every other level of coverage. The two levels are only anchor points. We use 50%, where a coalition might just be viable, and 85%, a very broad coalition indeed. Any other two would do just as well. Drag the round handles to move your lines.</p>
       <ul>
         <li><strong>If your nation emits more than the world average per person</strong>, it pays both the domestic price p and the international transfer price t+. It accepts any combination below its line: the more it pays at home, the less it will pay in transfers, and the other way round.</li>
@@ -389,7 +388,7 @@
           <li>every nation that would accept it joins, so no willing nation is left out;</li>
           <li>the transfers balance.</li>
         </ul>
-        <p>With a single price, the global average carbon price was simply the price times the coverage. With three numbers, each member faces its own price on each additional tonne it emits. A member above the world average pays p + t+. A member below the average pays p, and also loses t− of the transfer it receives, so a tonne costs it p + t−. A nation that stays out pays nothing. Averaging over all the world's emissions gives the objective:</p>
+        <p>With a single price, the global average carbon price was simply the price times the coverage. With three numbers, each member faces its own price on each additional tonne it emits. A member above the world average pays p + t+. A member below the average pays p, and also loses t− of the transfer it receives, so a tonne costs it p + t−. A nation that stays out pays nothing. Averaging over all the world’s emissions gives the objective:</p>
       </div>
       <figure class="eg-eq">
         <figcaption class="label">Objective</figcaption>
