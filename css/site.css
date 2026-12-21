@@ -256,9 +256,9 @@ b,strong{font-weight:500}
   .site-nav a.on::before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:3px;background:var(--ink)}
   .site-nav .nav-drop li+li a.ni.on::before{left:8px}
   .site-nav #nav-about .nav-drop li+li a.ni.on::before{left:-12px}
-  /* rules only between top-level pages: none between an overview and its subpages, one under each group; the About pages are all top level */
+  /* a rule marks the end of a menu (as the desktop's four dropdowns), so none between the entries of one group */
   .site-nav .nav-drop a.ni{border-bottom:0}
-  .site-nav .nav-drop li:last-child a.ni,.site-nav #nav-about .nav-drop a.ni{border-bottom:1px solid var(--hair)}
+  .site-nav .nav-drop li:last-child a.ni{border-bottom:1px solid var(--hair)}
   .site-head .container{flex-wrap:wrap}
   .site-head.js-menu .menu-btn{display:flex}
   .site-head.js-menu .site-nav{display:none}
