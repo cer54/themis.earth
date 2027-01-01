@@ -26,5 +26,6 @@ window.THEMIS_MEMBERS = [
   { name: "Peter Cramton", affiliation: "University of Maryland"},
   { name: "Steven Stoft"},
   { name: "John Bunzl", affiliation: "International Simultaneous Policy Organisation"},
-  { name: "Justus Hornstein"}
+  { name: "Justus Hornstein"},
+  { name: "Iman Mossavat"}
 ];
